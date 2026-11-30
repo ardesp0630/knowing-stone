@@ -4,8 +4,14 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { importModel, type ImportedModel } from '../lib/model'
 import './model-explorer.css'
 
-export interface ModelExplorerProps { image: string; version: string; modelUrl?: string; color?: string; colorName?: string }
-export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5DF', colorName = '石灰白' }: ModelExplorerProps) {
+export interface ModelExplorerHandle {
+  reset: () => void
+  setAzimuth: (degrees: number) => void
+  setAutoRotate: (on: boolean) => void
+  zoomBy: (factor: number) => void
+}
+export interface ModelExplorerProps { image: string; version: string; modelUrl?: string; color?: string; colorName?: string; apiRef?: { current: ModelExplorerHandle | null }; onAzimuth?: (degrees: number) => void }
+export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5DF', colorName = '石灰白', apiRef, onAzimuth }: ModelExplorerProps) {
   const host = useRef<HTMLDivElement>(null)
   const [model, setModel] = useState<ImportedModel | null>(null)
   const [status, setStatus] = useState('正在准备模型')
@@ -13,6 +19,8 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
   const [attempt, setAttempt] = useState(0)
   const materials = useRef<THREE.MeshStandardMaterial[]>([])
   const invalidateRef = useRef<(() => void) | null>(null)
+  const onAzimuthRef = useRef(onAzimuth)
+  onAzimuthRef.current = onAzimuth
   const colorRef = useRef(color)
   colorRef.current = color
   useEffect(() => {
@@ -106,18 +114,46 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
     // Fit the bounding sphere to the vertical field of view, then keep a small margin so
     // the silhouette never touches the canvas edge on tall screens or narrow stages.
     const distance = size / 2 / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.86
-    let frame = 0, stopped = false
+    let frame = 0, stopped = false, spinFrame = 0, autoRotate = false
     const invalidate = () => {
       if (frame || stopped || document.hidden) return
       frame = requestAnimationFrame(() => { frame = 0; if (!stopped) renderer.render(scene, camera) })
     }
     invalidateRef.current = invalidate
+    const azimuth = () => {
+      const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+      return (THREE.MathUtils.radToDeg(spherical.theta) + 360) % 360
+    }
+    const setAzimuth = (degrees: number) => {
+      const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+      spherical.theta = THREE.MathUtils.degToRad(degrees)
+      spherical.makeSafe()
+      camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(spherical))
+      controls.update(); invalidate()
+    }
+    const zoomBy = (factor: number) => {
+      camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target)
+      controls.update(); invalidate()
+    }
+    // A slow turntable: the dock can start and stop it without rebuilding the scene.
+    const spin = () => {
+      if (!autoRotate || stopped) { spinFrame = 0; return }
+      setAzimuth(azimuth() - 0.4)
+      renderer.render(scene, camera)
+      spinFrame = requestAnimationFrame(spin)
+    }
+    const setAutoRotate = (on: boolean) => {
+      autoRotate = on
+      if (on && !spinFrame && !stopped) spinFrame = requestAnimationFrame(spin)
+      if (!on && spinFrame) { cancelAnimationFrame(spinFrame); spinFrame = 0 }
+    }
     const reset = () => {
       camera.position.set(distance * 0.34, distance * 0.18, distance * 0.96)
       camera.near = size / 1000; camera.far = size * 1000
       controls.target.set(0, 0, 0); controls.minDistance = size * 0.2; controls.maxDistance = size * 12
       camera.updateProjectionMatrix(); controls.update(); invalidate()
     }
+    if (apiRef) apiRef.current = { reset, setAzimuth, setAutoRotate, zoomBy }
     const resize = () => {
       const { width, height } = container.getBoundingClientRect()
       if (!width || !height) return
@@ -141,11 +177,23 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
     }
     const lost = (event: Event) => { event.preventDefault(); setFailed(true); setStatus('三维视图已中断，已显示产品图片。') }
     canvas.addEventListener('keydown', keyboard); canvas.addEventListener('webglcontextlost', lost)
-    document.addEventListener('visibilitychange', invalidate); controls.addEventListener('change', invalidate)
+    document.addEventListener('visibilitychange', invalidate)
+    let announced = -1
+    const onViewChange = () => {
+      invalidate()
+      if (!onAzimuthRef.current) return
+      const next = Math.round(azimuth())
+      if (next !== announced) { announced = next; onAzimuthRef.current(next) }
+    }
+    controls.addEventListener('change', onViewChange)
     resize(); reset()
     return () => {
-      stopped = true; cancelAnimationFrame(frame); observer.disconnect(); controls.dispose()
+      stopped = true; autoRotate = false
+      cancelAnimationFrame(frame); cancelAnimationFrame(spinFrame)
+      if (apiRef?.current) apiRef.current = null
+      observer.disconnect(); controls.dispose()
       canvas.removeEventListener('keydown', keyboard); canvas.removeEventListener('webglcontextlost', lost)
+      controls.removeEventListener('change', onViewChange)
       document.removeEventListener('visibilitychange', invalidate)
       scene.remove(model.root); scene.remove(shadowPlane); shadowPlane.geometry.dispose(); (shadowPlane.material as THREE.Material).dispose()
       renderer.dispose(); renderer.forceContextLoss(); canvas.remove()

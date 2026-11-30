@@ -100,3 +100,13 @@
 }
 .mx-explorer{margin-left:0;margin-right:0}
 .build-stamp{display:inline-block;margin-left:10px;padding-left:10px;border-left:1px solid #d8dbd2;color:#a3a99a;font-variant-numeric:tabular-nums}
+.hero-cta{margin-top:24px}
+.hero-copy>p{min-height:1.4em}
+.closing-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:35px}
+.closing-actions .jelly-button{margin-top:0}
+.closing-copy button{pointer-events:auto}
+.closing-copy .jelly-like{border-color:rgba(36,38,34,.14);background:rgba(36,38,34,.04);color:#3a4134}
+.closing-copy .jelly-like:hover{background:rgba(36,38,34,.09);border-color:rgba(36,38,34,.24)}
+.closing-copy .jelly-like .jelly-like-icon{background:rgba(36,38,34,.07)}
+.closing-copy .jelly-like.is-liked{background:#eef1e8;border-color:#c6d0ba;color:#39422f}
+.closing-copy .jelly-like.is-liked .jelly-like-icon{background:#38422f;color:#eef1e8}

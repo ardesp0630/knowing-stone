@@ -1,8 +1,10 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ErrorInfo, ReactNode } from 'react'
-import { ArrowDown, ArrowUp, ArrowUpRight, Box, ChevronDown, Maximize2, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ArrowUpRight, Box, ChevronDown, Maximize2, Menu, Pause, Play, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { colors, SOURCE_URL, paletteImage, versions } from './lib/content'
 import type { ColorId, VersionId } from './lib/content'
+import { Dock, JellyLike, JellyLink, Knob, TypeLine } from './components/widgets'
+import type { ModelExplorerHandle } from './components/ModelExplorer'
 
 const ModelExplorer = lazy(() => import('./components/ModelExplorer'))
 
@@ -50,6 +52,9 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
   const [explorerReady, setExplorerReady] = useState(false)
+  const [azimuth, setAzimuth] = useState(0)
+  const [turning, setTurning] = useState(false)
+  const explorerApi = useRef<ModelExplorerHandle | null>(null)
   const exploreRef = useRef<HTMLElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
@@ -103,8 +108,8 @@ function App() {
         <div className="hero-copy">
           <div className="eyebrow hero-eyebrow"><span /> 一块石头，一点意思。</div>
           <h1>有些石头，<br className="mobile-break" />懂的都懂。</h1>
-          <p>一块有点特别的石头，不需要太多解释。</p>
-          <a className="text-link" href="#design">探索设计 <ArrowDown size={16} /></a>
+          <p><TypeLine text="一块有点特别的石头，不需要太多解释。" /></p>
+          <JellyLink href="#design" className="hero-cta">探索设计 <ArrowDown size={16} /></JellyLink>
         </div>
         <div className="hero-stage">
           <span className="hero-index">OBJECT / 001</span>
@@ -142,8 +147,20 @@ function App() {
           </div>
           <div className="explore-stage">
             <ViewerBoundary><Suspense fallback={<div className="viewer-loading"><span className="loading-orbit" /><p>正在准备交互空间</p></div>}>
-              {explorerReady ? <ModelExplorer image={versionImage} version={current.name} modelUrl={current.modelUrl} color={color.hex} colorName={color.name} /> : <div className="viewer-loading"><Box size={28} /><p>靠近一点，开启探索。</p></div>}
+              {explorerReady ? <ModelExplorer image={versionImage} version={current.name} modelUrl={current.modelUrl} color={color.hex} colorName={color.name} apiRef={explorerApi} onAzimuth={setAzimuth} /> : <div className="viewer-loading"><Box size={28} /><p>靠近一点，开启探索。</p></div>}
             </Suspense></ViewerBoundary>
+          </div>
+          <div className="model-console" data-reveal>
+            <Dock label="三维视图控制" actions={[
+              { id: 'reset', label: '重置视角', icon: <RotateCcw size={18} />, onClick: () => explorerApi.current?.reset() },
+              { id: 'spin', label: turning ? '停止自动旋转' : '自动旋转', icon: turning ? <Pause size={18} /> : <Play size={18} />, active: turning, onClick: () => { const next = !turning; setTurning(next); explorerApi.current?.setAutoRotate(next) } },
+              { id: 'in', label: '放大', icon: <ZoomIn size={18} />, onClick: () => explorerApi.current?.zoomBy(0.85) },
+              { id: 'out', label: '缩小', icon: <ZoomOut size={18} />, onClick: () => explorerApi.current?.zoomBy(1.18) },
+            ]} />
+            <div className="model-console-knob">
+              <Knob value={azimuth} label="调整观察角度" disabled={!explorerReady} onChange={value => { setAzimuth(value); explorerApi.current?.setAzimuth(value) }} />
+              <span className="model-console-caption"><em>方位角</em>转动旋钮，模型跟着转。</span>
+            </div>
           </div>
           <div className="explore-foot">
             <Palette colorId={colorId} onSelect={setColorId} compact />
@@ -159,7 +176,7 @@ function App() {
 
       <section className="closing-section">
         <div className="closing-visual"><ProductImage src={heroImage} alt="讲解石产品最终展示" /><div className="closing-shade" /></div>
-        <div className="closing-copy" data-reveal><span className="eyebrow">讲解石</span><h2>一块石头，<br />也可以很有个性。</h2><a className="pill-button" href={SOURCE_URL} target="_blank" rel="noreferrer">前往 MakerWorld <ArrowUpRight size={17} /></a></div>
+        <div className="closing-copy" data-reveal><span className="eyebrow">讲解石</span><h2>一块石头，<br />也可以很有个性。</h2><div className="closing-actions"><JellyLink href={SOURCE_URL} target="_blank" rel="noreferrer">前往 MakerWorld <ArrowUpRight size={17} /></JellyLink><JellyLike /></div></div>
         <a className="back-top" href="#top">返回顶部 <ArrowUp size={15} /></a>
       </section>
     </main>
