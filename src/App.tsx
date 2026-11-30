@@ -124,7 +124,7 @@ function App() {
       <section className="hero" id="top">
         <div className="hero-copy">
           <div className="eyebrow hero-eyebrow"><span /> 一块石头，一点意思。</div>
-          <h1>有些石头，<br className="mobile-break" />懂的都懂。</h1>
+          <h1>它什么也没说，<br className="mobile-break" />你却懂了。</h1>
           <p><TypeLine text="一块有点特别的石头，不需要太多解释。" /></p>
           <JellyLink href="#design" className="hero-cta">探索设计 <ArrowDown size={16} /></JellyLink>
         </div>
@@ -194,7 +194,7 @@ function App() {
         <a className="back-top" href="#top">返回顶部 <ArrowUp size={15} /></a>
       </section>
     </main>
-    <footer className="site-footer"><div><a className="wordmark" href="#top"><span className="stone-mark" aria-hidden="true" />讲解石</a><span>有些石头，懂的都懂。</span></div><p>产品视觉由 MakerWorld 原作真实模型渲染，采用展示材质。作品权利归原作者所有。<span className="build-stamp">更新于 {__BUILD_LABEL__}</span></p><a href={SOURCE_URL} target="_blank" rel="noreferrer">原作与文件 <ArrowUpRight size={13} /></a></footer>
+    <footer className="site-footer"><div><a className="wordmark" href="#top"><span className="stone-mark" aria-hidden="true" />讲解石</a><span>它什么也没说，你却懂了。</span></div><p>产品视觉由 MakerWorld 原作真实模型渲染，采用展示材质。作品权利归原作者所有。<span className="build-stamp">更新于 {__BUILD_LABEL__}</span></p><a href={SOURCE_URL} target="_blank" rel="noreferrer">原作与文件 <ArrowUpRight size={13} /></a></footer>
     <dialog ref={dialogRef} className="lightbox" onCancel={() => setLightbox(null)} onClick={event => { if (event.target === dialogRef.current) setLightbox(null) }} aria-label="产品图片大图查看">
       <button ref={closeRef} className="lightbox-close icon-button" onClick={() => setLightbox(null)} aria-label="关闭大图"><X size={24} /></button>
       {lightbox && <><img src={lightbox.src} alt={lightbox.alt} /><p>{lightbox.alt}<span>原作模型 · 展示渲染</span></p></>}

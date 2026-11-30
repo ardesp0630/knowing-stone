@@ -43,7 +43,7 @@ const user = api('/user')
 log('authorized as', user.login)
 if (apiStatus(`/repos/${OWNER}/${REPO}`) === '200') log('repo exists')
 else {
-  const created = api('/user/repos', ['-X', 'POST', ...body({ name: REPO, description: '讲解石 · 有些石头，懂的都懂 — 3D 产品站', homepage: `https://${OWNER}.github.io/${REPO}/`, private: false, has_issues: false, has_wiki: false })])
+  const created = api('/user/repos', ['-X', 'POST', ...body({ name: REPO, description: '讲解石 · 它什么也没说，你却懂了 — 3D 产品站', homepage: `https://${OWNER}.github.io/${REPO}/`, private: false, has_issues: false, has_wiki: false })])
   log('repo created', created.full_name ?? JSON.stringify(created).slice(0, 200))
 }
 const pagesCode = apiStatus(`/repos/${OWNER}/${REPO}/pages`, ['-X', 'POST', ...body({ build_type: 'workflow' })])
