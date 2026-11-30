@@ -84,15 +84,6 @@ function App() {
     return () => { document.body.style.overflow = '' }
   }, [lightbox])
 
-  // A faceted rock silhouette drawn from the real product outline — no bitmap, no extra request.
-  const rockPath = 'M198 22 L232 30 L250 54 L272 66 L278 92 L296 108 L294 134 L308 152 L298 176 L302 202 L282 216 L276 242 L252 252 L236 274 L206 280 L180 292 L154 282 L128 270 L112 246 L92 228 L88 200 L74 180 L82 154 L70 132 L86 112 L86 86 L108 76 L118 50 L146 42 L166 26 Z'
-
-  const printSpecs = [
-    { label: '层高', value: '0.16', unit: 'mm', note: '原站上传配置' },
-    { label: '墙数', value: '2', unit: '层', note: '外壁走两圈' },
-    { label: '填充', value: '15', unit: '%', note: '内部稀疏网格' },
-  ]
-
   return <>
     <a className="skip-link" href="#main">跳转至主要内容</a>
     <header className="site-header">
@@ -101,7 +92,6 @@ function App() {
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           <a href="#design" onClick={() => setMenuOpen(false)}>设计理念</a>
           <a href="#explore" onClick={() => setMenuOpen(false)}>3D 探索</a>
-          <a href="#print" onClick={() => setMenuOpen(false)}>打印剖面</a>
         </div>
         <a className="source-link" href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld <ArrowUpRight size={14} /></a>
         <button className="menu-button icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? '关闭导航' : '打开导航'} aria-expanded={menuOpen}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
@@ -130,9 +120,9 @@ function App() {
         <div className="intro-grid" data-reveal><h2>看起来是石头。<br /><span>越看，越有意思。</span></h2><p>把粗犷的岩石质感，和一点心照不宣的幽默，放进同一个轮廓里。<br /><br />无需复杂的解释。放在那里，就足够特别。</p></div>
         <div className="design-visual" data-reveal>
           <div className="media-fit">
-            <ProductImage src="images/hero.webp" alt="原作者实拍：金石质感的讲解石，放在绿植与斜阳之间" />
+            <ProductImage src="images/palette/pendant-detail-stone.webp" alt="讲解石局部渲染：孔洞与岩壁在侧光下的细节" />
             <div className="photo-annotation"><span className="annotation-line" /><span>自然的纹理。<br />不太自然的趣味。</span></div>
-            <button className="photo-zoom icon-button" onClick={() => setLightbox({ src: 'images/hero.webp', alt: '讲解石原作者实拍大图' })} aria-label="放大设计照片"><Maximize2 size={14} /><span>放大</span></button>
+            <button className="photo-zoom icon-button" onClick={() => setLightbox({ src: 'images/palette/pendant-detail-stone.webp', alt: '讲解石局部渲染大图' })} aria-label="放大设计照片"><Maximize2 size={14} /><span>放大</span></button>
           </div>
         </div>
         <div className="design-foot" data-reveal><span>石头的外表。</span><p>独特的轮廓、凹凸的纹理，以及让人停留的视觉表达。<br />小小的设计，也可以让日常多一点趣味。</p><span className="tiny-label">A SMALL OBJECT.<br />A DISTINCT PERSONALITY.</span></div>
@@ -157,69 +147,13 @@ function App() {
           </div>
           <div className="explore-foot">
             <Palette colorId={colorId} onSelect={setColorId} compact />
-            <p className="explore-note">原作真实模型，实时以{color.name}材质呈现。滚轮默认滚动页面，按住 Ctrl 再滚动可缩放模型。<a href={SOURCE_URL} target="_blank" rel="noreferrer">获取原作文件 <ArrowUpRight size={13} /></a></p>
+            <p className="explore-note">原作真实模型，实时以{color.name}材质呈现。在模型上滚动可以缩放，舞台两侧留白交给页面滚动。<a href={SOURCE_URL} target="_blank" rel="noreferrer">获取原作文件 <ArrowUpRight size={13} /></a></p>
           </div>
-        </div>
-      </section>
-
-      <section className="print-section section-shell" id="print">
-        <div className="section-kicker" data-reveal><span>03 / 打印剖面</span><span>LAYER BY LAYER.</span></div>
-        <div className="print-heading" data-reveal>
-          <h2>它是一层层<br /><span>长出来的。</span></h2>
-          <p>没有雕刻，也没有拼接。一块石头，由一条 0.16 毫米的线，一圈一圈堆成。</p>
-        </div>
-        <div className="print-layout" data-reveal>
-          <div className="print-figure">
-            <svg viewBox="46 0 320 316" role="img" aria-label="讲解石打印剖面示意图：水平线表示 0.16 毫米层高，外缘实心带表示两层外墙，内部斜线表示 15% 填充">
-              <defs>
-                <clipPath id="stoneClip"><path d={rockPath} /></clipPath>
-                <pattern id="infill" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="13" stroke="#b9b6a9" strokeWidth="1.1" /></pattern>
-              </defs>
-              <path d={rockPath} fill="#e9e6dc" />
-              <g clipPath="url(#stoneClip)">
-                <path d={rockPath} transform="translate(189 157) scale(.9) translate(-189 -157)" fill="url(#infill)" opacity=".75" />
-                {Array.from({ length: 29 }, (_, index) => <line key={index} x1="40" x2="380" y1={16 + index * 10} y2={16 + index * 10} stroke="#cbc7ba" strokeWidth="1" />)}
-                <rect x="40" y="150" width="340" height="10" fill="#9aa694" opacity=".5" />
-              </g>
-              <path d={rockPath} fill="none" stroke="#7c8074" strokeWidth="2.2" strokeLinejoin="round" />
-              <path d={rockPath} transform="translate(189 157) scale(.9) translate(-189 -157)" fill="none" stroke="#b7b4a6" strokeWidth="1" strokeLinejoin="round" />
-            </svg>
-            <div className="print-legend">
-              <span><i className="legend-line" />层线 · 0.16 mm</span>
-              <span><i className="legend-wall" />外墙 · 2 圈</span>
-              <span><i className="legend-infill" />填充 · 15%</span>
-            </div>
-          </div>
-          <div className="print-specs">
-            {printSpecs.map(spec => <div className="print-spec" key={spec.label}><span className="print-spec-label">{spec.label}</span><span className="print-spec-value">{spec.value}<em>{spec.unit}</em></span><span className="print-spec-note">{spec.note}</span></div>)}
-            <p className="print-note">数据取自原作的打印配置：PLA、0.16 mm 层高、2 层墙、15% 填充。作者标题里的 0.2 mm / 3 层墙是推荐值，实际上传文件用的是这一组。</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="scenes-section section-shell">
-        <div className="section-kicker" data-reveal><span>05 / 日常一角</span><span>SMALL THINGS. GOOD COMPANY.</span></div>
-        <div className="scene-heading" data-reveal><h2>让日常，<br /><span>多一点会心。</span></h2><p>桌面上，目光里。<br />为平凡的日子，留一份小小的特别。</p></div>
-        <div className="scene-grid" data-reveal>
-          <figure className="scene-figure">
-            <button className="scene-frame" onClick={() => setLightbox({ src: 'images/scene-desk.webp', alt: '讲解石桌面摆放原作者实拍' })} aria-label="放大桌面摆放实拍照片">
-              <ProductImage src="images/scene-desk.webp" alt="原作者实拍：讲解石摆在桌面上，旁边是绿植" />
-              <span className="scene-zoom"><Maximize2 size={13} />放大</span>
-            </button>
-            <figcaption><span>桌面摆放</span><span className="tiny-label">ON A DESK · 原作者实拍</span></figcaption>
-          </figure>
-          <figure className="scene-figure">
-            <button className="scene-frame" onClick={() => setLightbox({ src: 'images/scene-pendant.webp', alt: '讲解石挂件原作者实拍' })} aria-label="放大挂件实拍照片">
-              <ProductImage src="images/scene-pendant.webp" alt="原作者实拍：讲解石穿上金属钥匙圈，挂起来的样子" />
-              <span className="scene-zoom"><Maximize2 size={13} />放大</span>
-            </button>
-            <figcaption><span>随身穿戴</span><span className="tiny-label">ON THE GO · 原作者实拍</span></figcaption>
-          </figure>
         </div>
       </section>
 
       <section className="info-section section-shell" data-reveal>
-        <div><span className="section-label">06 / 作品信息</span><h2>轻松一点。<br />从打印开始。</h2><a className="text-link" href={SOURCE_URL} target="_blank" rel="noreferrer">查看完整打印配置 <ArrowUpRight size={16} /></a></div>
+        <div><span className="section-label">03 / 作品信息</span><h2>轻松一点。<br />从打印开始。</h2><a className="text-link" href={SOURCE_URL} target="_blank" rel="noreferrer">查看完整打印配置 <ArrowUpRight size={16} /></a></div>
         <dl className="spec-list"><div><dt>作品名称</dt><dd>讲解石钥匙扣</dd></div><div><dt>产品版本</dt><dd>桌面摆件 / 挂件</dd></div><div><dt>模型尺寸</dt><dd>约 28 × 36.9 × 20.6 mm<span>来自预览模型元数据，非实物测量。</span></dd></div><div><dt>作者建议</dt><dd>0.2 mm 层高 · 3 层墙<span>约 5g / 30 分钟；哑光灰或石材色，更显岩纹。</span></dd></div><div><dt>上传配置</dt><dd>PLA · 0.16 mm · 2 层墙 · 15% 填充<span>当前配置 API 预估 6g / 约 42 分钟，以所选机型及切片为准。</span></dd></div><div><dt>打印配色</dt><dd>{color.name} · {color.english}<span>渲染预览，共 12 种耗材色可选；几何不变，实际颜色以耗材为准。</span></dd></div><div><dt>设计与文件</dt><dd><a href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld 原作品 <ArrowUpRight size={14} /></a><span>尺寸、材料与切片参数请参阅原作者配置。</span></dd></div></dl>
       </section>
 
@@ -232,7 +166,7 @@ function App() {
     <footer className="site-footer"><div><a className="wordmark" href="#top"><span className="stone-mark" aria-hidden="true" />讲解石</a><span>有些石头，懂的都懂。</span></div><p>产品视觉由 MakerWorld 原作真实模型渲染，采用展示材质。作品权利归原作者所有。</p><a href={SOURCE_URL} target="_blank" rel="noreferrer">原作与文件 <ArrowUpRight size={13} /></a></footer>
     <dialog ref={dialogRef} className="lightbox" onCancel={() => setLightbox(null)} onClick={event => { if (event.target === dialogRef.current) setLightbox(null) }} aria-label="产品图片大图查看">
       <button ref={closeRef} className="lightbox-close icon-button" onClick={() => setLightbox(null)} aria-label="关闭大图"><X size={24} /></button>
-      {lightbox && <><img src={lightbox.src} alt={lightbox.alt} /><p>{lightbox.alt}<span>原作模型 · 展示渲染</span></p></>}
+      {lightbox && <><img src={lightbox.src} alt={lightbox.alt} /><p>{lightbox.alt}<span>原作者实拍</span></p></>}
     </dialog>
   </>
 }
