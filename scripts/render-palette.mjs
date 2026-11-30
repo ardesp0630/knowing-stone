@@ -31,14 +31,14 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(${W},${H});renderer.setPixelRatio(1);renderer.setClearColor(0xffffff,1);
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.95;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.appendChild(renderer.domElement);
 const scene=new THREE.Scene();scene.background=new THREE.Color('#ffffff');
-scene.add(new THREE.HemisphereLight('#ffffff','#b3b6bb',2.1));
-const key=new THREE.DirectionalLight('#ffffff',3.25);key.position.set(-3,5,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.camera.near=.1;key.shadow.camera.far=20;key.shadow.bias=-.0001;key.shadow.normalBias=.0015;key.shadow.radius=5;scene.add(key);
-const fill=new THREE.DirectionalLight('#f7f9ff',.85);fill.position.set(4,2,3);scene.add(fill);
-const rim=new THREE.DirectionalLight('#ffffff',1.7);rim.position.set(2,4,-4);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({color:'#9197a2',opacity:.14}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+scene.add(new THREE.HemisphereLight('#ffffff','#8f9298',0.85));
+const key=new THREE.DirectionalLight('#ffffff',2.9);key.position.set(-3,5,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-2;key.shadow.camera.right=2;key.shadow.camera.top=2;key.shadow.camera.bottom=-2;key.shadow.camera.near=.1;key.shadow.camera.far=20;key.shadow.bias=-.0001;key.shadow.normalBias=.0015;key.shadow.radius=5;scene.add(key);
+const fill=new THREE.DirectionalLight('#f7f9ff',.45);fill.position.set(4,2,3);scene.add(fill);
+const rim=new THREE.DirectionalLight('#ffffff',.55);rim.position.set(2,4,-4);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({color:'#9197a2',opacity:.18}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
 const camera=new THREE.PerspectiveCamera(29,${W}/${H},.01,100);
 const decoder=new DRACOLoader();decoder.setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/');decoder.setWorkerLimit(1);
 const loader=new GLTFLoader();loader.setDRACOLoader(decoder);
@@ -80,7 +80,9 @@ try {
   page.on('pageerror', error => console.error(error.message))
   await page.goto('http://127.0.0.1:' + server.address().port)
   await page.waitForFunction(() => window.ready)
-  for (const [id, hex] of COLORS) {
+  const only = process.argv.slice(2).find(argument => argument.startsWith('--only='))
+  const picked = only ? COLORS.filter(color => color[0] === only.split('=')[1]) : COLORS
+  for (const [id, hex] of picked) {
     for (const [version, detail] of [['desktop', false], ['pendant', false], ['pendant', true]]) {
       const info = await page.evaluate(({ version, detail, hex }) => window.renderProduct(version, detail, hex), { version, detail, hex })
       const name = `${version}${detail ? '-detail' : ''}-${id}.png`

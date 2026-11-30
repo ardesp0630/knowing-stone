@@ -4,5 +4,7 @@
 .mx-canvas:active{cursor:grabbing}
 .mx-canvas:focus-visible{outline:1px solid #aaa;outline-offset:-2px}
 .mx-reference{width:100%;height:100%;object-fit:contain}
+.mx-retry{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);border:1px solid #d8d6cf;background:#fff;color:#4a4c47;font:inherit;font-size:12px;letter-spacing:.04em;padding:8px 16px;border-radius:999px;cursor:pointer}
+.mx-retry:hover{border-color:#a9abae;color:#1d1e1b}
 .mx-caption{text-align:center;font-size:11px;line-height:1.8;letter-spacing:.04em;padding:18px 8px 0;margin:0}
 @media(max-width:760px){.mx-stage{height:400px;border-radius:12px}.mx-caption{font-size:10px;padding-top:12px}}
