@@ -2,7 +2,8 @@
 
 Apple 官网质感的静态产品站（React + TypeScript + Vite + Three.js），单页视觉叙事 + 真实 3D 模型交互。
 
-- 线上预览（临时隧道）：https://tours-instruction-belt-differ.trycloudflare.com
+- 正式地址（GitHub Pages，永久）：https://ardesp0630.github.io/jiangjieshi/
+- 代码仓库：https://github.com/ardesp0630/jiangjieshi
 - 原作品：https://makerworld.com.cn/zh/models/3154058-jiang-jie-shi-yao-chi-kou-zhuo-mian-bai-jian-gua-j#profileId-3717645
 
 ## 本地运行
@@ -16,21 +17,19 @@ npm run preview  # 预览构建产物
 
 `base: './'` 已开启，`dist/` 可直接放到任意静态托管的子路径（GitHub Pages 项目页也行）。
 
-## 部署到 GitHub Pages（永久免费托管）
+## 部署到 GitHub Pages
 
-1. 在 GitHub 新建仓库，例如 `jiangjieshi`（Public）。
-2. 把本目录推上去（分支 `main`）：
+已完成：仓库 `ardesp0630/jiangjieshi` 已创建，Pages(Source = GitHub Actions) 已开启，推送 `main` 即自动构建部署。
 
-   ```bash
-   git remote add origin https://github.com/<你的账号>/jiangjieshi.git
-   git push -u origin main
-   ```
+以后更新只需：
 
-   本目录已 `git init` 并完成首次提交，`.github/workflows/deploy-pages.yml` 已就绪。
-3. 仓库 **Settings → Pages → Build and deployment → Source 选 “GitHub Actions”**。
-4. 推送后自动构建部署，地址：`https://<你的账号>.github.io/jiangjieshi/`。
+```bash
+git add -A
+git commit -m "更新说明"
+git push
+```
 
-之后每次 `git push` 都会自动更新。
+约 1 分钟后线上自动生效。
 
 ## 目录
 
