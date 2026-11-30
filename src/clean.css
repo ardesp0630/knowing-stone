@@ -110,3 +110,13 @@
 .closing-copy .jelly-like .jelly-like-icon{background:rgba(36,38,34,.07)}
 .closing-copy .jelly-like.is-liked{background:#eef1e8;border-color:#c6d0ba;color:#39422f}
 .closing-copy .jelly-like.is-liked .jelly-like-icon{background:#38422f;color:#eef1e8}
+
+/* Numbered navigation entries, so the menu reads as the page itself. */
+.nav-links a{display:inline-flex;align-items:baseline;gap:7px}
+.nav-links a span{font-size:9px;letter-spacing:.08em;color:#aeb3a5;font-variant-numeric:tabular-nums}
+.nav-links a:hover span{color:#7c8472}
+@media (max-width: 760px){
+  .nav-links a{display:flex;align-items:center;gap:12px;border-bottom:1px solid #eceee6}
+  .nav-links a:last-child{border-bottom:0}
+  .nav-links a span{font-size:10px;color:#b4b9ab}
+}

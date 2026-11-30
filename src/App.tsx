@@ -3,7 +3,7 @@ import type { CSSProperties, ErrorInfo, ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpRight, Box, ChevronDown, Maximize2, Menu, Pause, Play, RotateCcw, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { colors, SOURCE_URL, paletteImage, versions } from './lib/content'
 import type { ColorId, VersionId } from './lib/content'
-import { Dock, JellyLike, JellyLink, Knob, TypeLine } from './components/widgets'
+import { Dock, JellyLike, JellyLink, TypeLine } from './components/widgets'
 import type { ModelExplorerHandle } from './components/ModelExplorer'
 
 const ModelExplorer = lazy(() => import('./components/ModelExplorer'))
@@ -52,7 +52,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
   const [explorerReady, setExplorerReady] = useState(false)
-  const [azimuth, setAzimuth] = useState(0)
   const [turning, setTurning] = useState(false)
   const explorerApi = useRef<ModelExplorerHandle | null>(null)
   const exploreRef = useRef<HTMLElement>(null)
@@ -75,6 +74,23 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  // The stone is ~730 KB. Warm it while the reader is still on the hero, so the
+  // 3D stage opens from cache instead of waiting on a slow edge.
+  useEffect(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (connection?.saveData || connection?.effectiveType === '2g') return
+    const warm = () => { void fetch(versions.desktop.modelUrl, { cache: 'force-cache' }).catch(() => undefined) }
+    const idleHost = window as unknown as {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
+      cancelIdleCallback?: (handle: number) => void
+    }
+    const handle = idleHost.requestIdleCallback ? idleHost.requestIdleCallback(warm, { timeout: 2500 }) : window.setTimeout(warm, 2000)
+    return () => {
+      if (idleHost.cancelIdleCallback) idleHost.cancelIdleCallback(handle)
+      else window.clearTimeout(handle)
+    }
+  }, [])
+
   useEffect(() => {
     if (lightbox) {
       returnFocusRef.current = document.activeElement as HTMLElement
@@ -95,8 +111,9 @@ function App() {
       <nav className="nav-shell" aria-label="主导航">
         <a className="wordmark" href="#top" aria-label="讲解石 首页"><span className="stone-mark" aria-hidden="true" />讲解石<span className="wordmark-en">THE KNOWING STONE</span></a>
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          <a href="#design" onClick={() => setMenuOpen(false)}>设计理念</a>
-          <a href="#explore" onClick={() => setMenuOpen(false)}>3D 探索</a>
+          <a href="#design" onClick={() => setMenuOpen(false)}><span>01</span>设计理念</a>
+          <a href="#explore" onClick={() => setMenuOpen(false)}><span>02</span>3D 探索</a>
+          <a href="#info" onClick={() => setMenuOpen(false)}><span>03</span>作品信息</a>
         </div>
         <a className="source-link" href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld <ArrowUpRight size={14} /></a>
         <button className="menu-button icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? '关闭导航' : '打开导航'} aria-expanded={menuOpen}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
@@ -147,7 +164,7 @@ function App() {
           </div>
           <div className="explore-stage">
             <ViewerBoundary><Suspense fallback={<div className="viewer-loading"><span className="loading-orbit" /><p>正在准备交互空间</p></div>}>
-              {explorerReady ? <ModelExplorer image={versionImage} version={current.name} modelUrl={current.modelUrl} color={color.hex} colorName={color.name} apiRef={explorerApi} onAzimuth={setAzimuth} /> : <div className="viewer-loading"><Box size={28} /><p>靠近一点，开启探索。</p></div>}
+              {explorerReady ? <ModelExplorer image={versionImage} version={current.name} modelUrl={current.modelUrl} color={color.hex} colorName={color.name} apiRef={explorerApi} /> : <div className="viewer-loading"><Box size={28} /><p>靠近一点，开启探索。</p></div>}
             </Suspense></ViewerBoundary>
           </div>
           <div className="model-console" data-reveal>
@@ -157,10 +174,7 @@ function App() {
               { id: 'in', label: '放大', icon: <ZoomIn size={18} />, onClick: () => explorerApi.current?.zoomBy(0.85) },
               { id: 'out', label: '缩小', icon: <ZoomOut size={18} />, onClick: () => explorerApi.current?.zoomBy(1.18) },
             ]} />
-            <div className="model-console-knob">
-              <Knob value={azimuth} label="调整观察角度" disabled={!explorerReady} onChange={value => { setAzimuth(value); explorerApi.current?.setAzimuth(value) }} />
-              <span className="model-console-caption"><em>方位角</em>转动旋钮，模型跟着转。</span>
-            </div>
+            <span className="model-console-caption"><em>试试看</em>鼠标靠近图标会放大；拖动模型，或用方向键。</span>
           </div>
           <div className="explore-foot">
             <Palette colorId={colorId} onSelect={setColorId} compact />
@@ -169,7 +183,7 @@ function App() {
         </div>
       </section>
 
-      <section className="info-section section-shell" data-reveal>
+      <section className="info-section section-shell" id="info" data-reveal>
         <div><span className="section-label">03 / 作品信息</span><h2>轻松一点。<br />从打印开始。</h2><a className="text-link" href={SOURCE_URL} target="_blank" rel="noreferrer">查看完整打印配置 <ArrowUpRight size={16} /></a></div>
         <dl className="spec-list"><div><dt>作品名称</dt><dd>讲解石钥匙扣</dd></div><div><dt>产品版本</dt><dd>桌面摆件 / 挂件</dd></div><div><dt>模型尺寸</dt><dd>约 28 × 36.9 × 20.6 mm<span>来自预览模型元数据，非实物测量。</span></dd></div><div><dt>作者建议</dt><dd>0.2 mm 层高 · 3 层墙<span>约 5g / 30 分钟；哑光灰或石材色，更显岩纹。</span></dd></div><div><dt>上传配置</dt><dd>PLA · 0.16 mm · 2 层墙 · 15% 填充<span>当前配置 API 预估 6g / 约 42 分钟，以所选机型及切片为准。</span></dd></div><div><dt>打印配色</dt><dd>{color.name} · {color.english}<span>渲染预览，共 12 种耗材色可选；几何不变，实际颜色以耗材为准。</span></dd></div><div><dt>设计与文件</dt><dd><a href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld 原作品 <ArrowUpRight size={14} /></a><span>尺寸、材料与切片参数请参阅原作者配置。</span></dd></div></dl>
       </section>

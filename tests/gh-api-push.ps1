@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 # compared directly: only files whose content differs are uploaded.
 $token = (Get-Content .cache/gh-token.txt -Raw).Trim()
 $headers = @{ Authorization = "Bearer $token"; 'User-Agent' = 'dsh'; 'Accept' = 'application/vnd.github+json'; 'Content-Type' = 'application/json' }
-$api = 'https://api.github.com/repos/ardesp0630/jiangjieshi'
+$api = 'https://api.github.com/repos/ardesp0630/knowing-stone'
 $ref = Invoke-RestMethod "$api/git/ref/heads/main" -Headers $headers
 $headSha = $ref.object.sha
 $base = Invoke-RestMethod "$api/git/commits/$headSha" -Headers $headers

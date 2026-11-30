@@ -1,0 +1,18 @@
+// Screenshots of the live site so the user can see the actual current build.
+import { createRequire } from 'node:module'
+const require = createRequire('D:/DSH Desktop work/cs/jiangjieshi-studio/package.json')
+const { chromium } = require('playwright')
+const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const page = await browser.newPage({ viewport: { width: 1440, height: 980 } })
+await page.goto('https://ardesp0630.github.io/knowing-stone/', { waitUntil: 'load' })
+await page.waitForTimeout(3000)
+const stamp = await page.locator('.build-stamp').innerText()
+await page.screenshot({ path: 'tests/artifacts/live-widgets-hero.png' })
+await page.locator('#explore').scrollIntoViewIfNeeded()
+await page.waitForFunction(() => document.querySelector('canvas.mx-canvas'), null, { timeout: 40000 })
+await page.waitForTimeout(1500)
+await page.locator('.explore-stage').evaluate(el => el.scrollIntoView({ block: 'center' }))
+await page.waitForTimeout(700)
+await page.screenshot({ path: 'tests/artifacts/live-widgets-console.png' })
+console.log(JSON.stringify({ stamp }))
+await browser.close()

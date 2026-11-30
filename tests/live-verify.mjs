@@ -1,10 +1,10 @@
-﻿import { createRequire } from 'node:module'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright')
 const browser = await chromium.launch({ executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
-  await page.goto('https://ardesp0630.github.io/jiangjieshi/?v=' + Date.now(), { waitUntil: 'load', timeout: 60000 })
+  await page.goto('https://ardesp0630.github.io/knowing-stone/?v=' + Date.now(), { waitUntil: 'load', timeout: 60000 })
   await page.waitForTimeout(2500)
   await page.screenshot({ path: 'tests/artifacts/live-new-hero.png' })
   await page.locator('#explore').scrollIntoViewIfNeeded().catch(() => {})

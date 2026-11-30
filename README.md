@@ -2,8 +2,8 @@
 
 Apple 官网质感的静态产品站（React + TypeScript + Vite + Three.js），单页视觉叙事 + 真实 3D 模型交互。
 
-- 正式地址（GitHub Pages，永久）：https://ardesp0630.github.io/jiangjieshi/
-- 代码仓库：https://github.com/ardesp0630/jiangjieshi
+- 正式地址（GitHub Pages，永久）：https://ardesp0630.github.io/knowing-stone/
+- 代码仓库：https://github.com/ardesp0630/knowing-stone
 - 原作品：https://makerworld.com.cn/zh/models/3154058-jiang-jie-shi-yao-chi-kou-zhuo-mian-bai-jian-gua-j#profileId-3717645
 
 ## 本地运行

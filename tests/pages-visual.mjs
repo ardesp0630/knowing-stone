@@ -1,5 +1,5 @@
-﻿import { chromium } from 'playwright'
-const url = 'https://ardesp0630.github.io/jiangjieshi/'
+import { chromium } from 'playwright'
+const url = 'https://ardesp0630.github.io/knowing-stone/'
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   headless: true,

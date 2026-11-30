@@ -10,8 +10,8 @@ export interface ModelExplorerHandle {
   setAutoRotate: (on: boolean) => void
   zoomBy: (factor: number) => void
 }
-export interface ModelExplorerProps { image: string; version: string; modelUrl?: string; color?: string; colorName?: string; apiRef?: { current: ModelExplorerHandle | null }; onAzimuth?: (degrees: number) => void }
-export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5DF', colorName = '石灰白', apiRef, onAzimuth }: ModelExplorerProps) {
+export interface ModelExplorerProps { image: string; version: string; modelUrl?: string; color?: string; colorName?: string; apiRef?: { current: ModelExplorerHandle | null } }
+export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5DF', colorName = '石灰白', apiRef }: ModelExplorerProps) {
   const host = useRef<HTMLDivElement>(null)
   const [model, setModel] = useState<ImportedModel | null>(null)
   const [status, setStatus] = useState('正在准备模型')
@@ -19,8 +19,6 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
   const [attempt, setAttempt] = useState(0)
   const materials = useRef<THREE.MeshStandardMaterial[]>([])
   const invalidateRef = useRef<(() => void) | null>(null)
-  const onAzimuthRef = useRef(onAzimuth)
-  onAzimuthRef.current = onAzimuth
   const colorRef = useRef(color)
   colorRef.current = color
   useEffect(() => {
@@ -178,12 +176,8 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
     const lost = (event: Event) => { event.preventDefault(); setFailed(true); setStatus('三维视图已中断，已显示产品图片。') }
     canvas.addEventListener('keydown', keyboard); canvas.addEventListener('webglcontextlost', lost)
     document.addEventListener('visibilitychange', invalidate)
-    let announced = -1
     const onViewChange = () => {
       invalidate()
-      if (!onAzimuthRef.current) return
-      const next = Math.round(azimuth())
-      if (next !== announced) { announced = next; onAzimuthRef.current(next) }
     }
     controls.addEventListener('change', onViewChange)
     resize(); reset()

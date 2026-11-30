@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-const url = 'https://ardesp0630.github.io/jiangjieshi/'
+const url = 'https://ardesp0630.github.io/knowing-stone/'
 const progress = (m) => console.log(new Date().toISOString().slice(11, 19), m)
 const browser = await chromium.launch({
   executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',

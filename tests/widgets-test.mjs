@@ -38,23 +38,13 @@ await page.waitForTimeout(900)
 const spinning = sha(await canvas.screenshot())
 await page.locator('.dock-item[aria-label="停止自动旋转"]').click()
 
-// Knob drag
-const knob = page.locator('.knob')
-const box = await knob.boundingBox()
-const startValue = Number(await knob.getAttribute('aria-valuenow'))
-await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
-await page.mouse.down()
-await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 90, { steps: 12 })
-await page.mouse.up()
-await page.waitForTimeout(400)
-const afterValue = Number(await knob.getAttribute('aria-valuenow'))
-const afterKnob = sha(await canvas.screenshot())
-await page.locator('#explore').screenshot({ path: 'tests/artifacts/w-console.png' })
-
-// Zoom + reset
+// Zoom
 await page.locator('.dock-item[aria-label="放大"]').click()
 await page.waitForTimeout(300)
 const zoomed = sha(await canvas.screenshot())
+await page.locator('#explore').screenshot({ path: 'tests/artifacts/w-console.png' })
+
+// Reset
 await resetItem.click()
 await page.waitForTimeout(400)
 const resetSha = sha(await canvas.screenshot())
@@ -72,8 +62,7 @@ const report = {
   typed,
   dock: { idleWidth: Math.round(idle.width), grownWidth: Math.round(grown.width), tip },
   autoRotate: { before, spinning, changed: before !== spinning },
-  knob: { startValue, afterValue, canvasChanged: before !== afterKnob },
-  zoom: { changed: afterKnob !== zoomed, resetDiffers: resetSha !== zoomed },
+  zoom: { changed: before !== zoomed, resetDiffers: resetSha !== zoomed },
   like: { before: beforeLike, after: afterLike },
   errors,
 }

@@ -1,4 +1,4 @@
-﻿import { createRequire } from 'node:module'
+import { createRequire } from 'node:module'
 import { join } from 'node:path'
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright')
 const browser = await chromium.launch({ executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
@@ -7,7 +7,7 @@ try {
   const logs = []
   page.on('console', m => logs.push(m.type() + ': ' + m.text().slice(0, 160)))
   page.on('pageerror', e => logs.push('pageerror: ' + String(e).slice(0, 200)))
-  await page.goto('https://ardesp0630.github.io/jiangjieshi/?v=' + Date.now(), { waitUntil: 'load', timeout: 60000 })
+  await page.goto('https://ardesp0630.github.io/knowing-stone/?v=' + Date.now(), { waitUntil: 'load', timeout: 60000 })
   await page.locator('#explore').scrollIntoViewIfNeeded().catch(() => {})
   await page.waitForTimeout(5000)
   const info = await page.evaluate(() => {
