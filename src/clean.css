@@ -99,3 +99,4 @@
   .print-spec{grid-template-columns:54px 1fr auto;padding:15px 0}
 }
 .mx-explorer{margin-left:0;margin-right:0}
+.build-stamp{display:inline-block;margin-left:10px;padding-left:10px;border-left:1px solid #d8dbd2;color:#a3a99a;font-variant-numeric:tabular-nums}

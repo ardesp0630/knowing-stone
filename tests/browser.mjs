@@ -60,7 +60,7 @@ for (let y = 0; y < await mobile.locator('body').evaluate(el => el.scrollHeight)
 const overflow = await mobile.evaluate(() => ({ width: innerWidth, scroll: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(e).position !== 'fixed' }).map(e => e.className).slice(0, 15) }))
 assert.ok(overflow.scroll <= overflow.width, JSON.stringify(overflow))
 await mobile.screenshot({ path: 'tests/artifacts/mobile-full.png', fullPage: true })
-const report = { modelStatus, errors, failed, brokenImages, mobileOverflow: overflow, checked: ['desktop real GLB+Draco', 'version switch inside 3D module+model label', '12 filament swatches switch hero render', 'print section', 'image modal+Escape', 'all images', '375px mobile menu', 'mobile model loading', 'mobile overflow'], time: new Date().toISOString() }
+const report = { modelStatus, errors, failed, brokenImages, mobileOverflow: overflow, checked: ['desktop real GLB+Draco', 'version switch inside 3D module+model label', '12 filament swatches switch hero render', 'design section lightbox + Escape', 'all images', '375px mobile menu', 'mobile model loading', 'mobile overflow'], time: new Date().toISOString() }
 await writeFile('tests/artifacts/report.json', JSON.stringify(report, null, 2))
 assert.deepEqual(errors, [])
 assert.deepEqual(failed, [])
