@@ -1,7 +1,7 @@
 export const SOURCE_URL = 'https://makerworld.com.cn/zh/models/3154058-jiang-jie-shi-yao-chi-kou-zhuo-mian-bai-jian-gua-j#profileId-3717645'
 
 export type VersionId = 'desktop' | 'pendant'
-export type ColorId = 'stone' | 'ash' | 'sand' | 'moss' | 'graphite'
+export type ColorId = 'stone' | 'bone' | 'ash' | 'sand' | 'clay' | 'brick' | 'cocoa' | 'olive' | 'moss' | 'slate' | 'navy' | 'graphite'
 
 export interface ProductColor {
   id: ColorId
@@ -15,9 +15,16 @@ export interface ProductColor {
 // The original author suggests matte grey or stone tones; every render uses the same geometry.
 export const colors: ProductColor[] = [
   { id: 'stone', name: '石灰白', english: 'LIMESTONE', hex: '#E8E5DF' },
+  { id: 'bone', name: '骨白', english: 'BONE', hex: '#D9D2C5' },
   { id: 'ash', name: '岩石灰', english: 'ASH GREY', hex: '#A9ABAE' },
   { id: 'sand', name: '沙岩米', english: 'SANDSTONE', hex: '#D8C6A6' },
+  { id: 'clay', name: '陶土红', english: 'TERRACOTTA', hex: '#B2684F' },
+  { id: 'brick', name: '砖红', english: 'BRICK RED', hex: '#A6473A' },
+  { id: 'cocoa', name: '可可棕', english: 'COCOA', hex: '#6E5546' },
+  { id: 'olive', name: '橄榄绿', english: 'OLIVE', hex: '#6F7350' },
   { id: 'moss', name: '苔原绿', english: 'MOSS GREEN', hex: '#7B8570' },
+  { id: 'slate', name: '岩蓝', english: 'SLATE BLUE', hex: '#5C6B78' },
+  { id: 'navy', name: '藏青', english: 'NAVY', hex: '#3A4356' },
   { id: 'graphite', name: '石墨黑', english: 'GRAPHITE', hex: '#35373B' },
 ]
 

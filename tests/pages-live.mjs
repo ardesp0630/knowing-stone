@@ -5,7 +5,6 @@ const browser = await chromium.launch({
   executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   headless: true,
   args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'],
-  proxy: { server: 'http://127.0.0.1:7897' },
 })
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
@@ -20,6 +19,11 @@ try {
   await page.locator('.mx-canvas').waitFor({ timeout: 120000 })
   progress('3D canvas ok')
   const canvasState = await page.locator('.mx-canvas').evaluate(c => ({ label: c.getAttribute('aria-label'), w: c.width, h: c.height }))
+  // Scroll the whole page first so lazy images actually load before the broken check.
+  for (let y = 0; y < await page.locator('body').evaluate(el => el.scrollHeight); y += 700) {
+    await page.evaluate(y => window.scrollTo(0, y), y)
+    await page.waitForTimeout(120)
+  }
   await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? null : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 4000) }))))
   const broken = await page.evaluate(() => [...document.images].filter(i => !i.naturalWidth).map(i => i.src))
   progress('switching version')

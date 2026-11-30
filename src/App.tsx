@@ -1,7 +1,7 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState } from 'react'
 import type { CSSProperties, ErrorInfo, ReactNode } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpRight, Box, ChevronDown, Maximize2, Menu, X } from 'lucide-react'
-import { colors, SOURCE_URL, paletteDetail, paletteImage, versions } from './lib/content'
+import { colors, SOURCE_URL, paletteImage, versions } from './lib/content'
 import type { ColorId, VersionId } from './lib/content'
 
 const ModelExplorer = lazy(() => import('./components/ModelExplorer'))
@@ -48,7 +48,6 @@ function App() {
   const [version, setVersion] = useState<VersionId>('desktop')
   const [colorId, setColorId] = useState<ColorId>('stone')
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeDetail, setActiveDetail] = useState(0)
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null)
   const [explorerReady, setExplorerReady] = useState(false)
   const exploreRef = useRef<HTMLElement>(null)
@@ -58,8 +57,7 @@ function App() {
   const current = versions[version]
   const color = colors.find(item => item.id === colorId) ?? colors[0]
   const heroImage = paletteImage('desktop', color.id)
-  const detailImage = paletteDetail(color.id)
-  const editionImage = paletteImage(version, color.id)
+  const versionImage = paletteImage(version, color.id)
   useReveals()
 
   useEffect(() => {
@@ -86,10 +84,13 @@ function App() {
     return () => { document.body.style.overflow = '' }
   }, [lightbox])
 
-  const detailItems = [
-    { label: '挂孔结构', title: '一眼认出，随身带。', text: '顶端预留的贯穿圆孔。穿上钥匙圈或挂绳，这块石头就跟着你出门。', x: '60%', y: '14%' },
-    { label: '中央孔洞', title: '孔洞，是真的。', text: '中央的孔洞是模型几何本身，不是画上去的纹理。回转模型时，能看见它在结构里的位置。', x: '54%', y: '47%' },
-    { label: '岩石纹理', title: '粗犷，也有细节。', text: '起伏的岩壁、锋利的转折。哑光耗材下，细密层纹让石头更像石头。', x: '30%', y: '58%' },
+  // A faceted rock silhouette drawn from the real product outline — no bitmap, no extra request.
+  const rockPath = 'M198 22 L232 30 L250 54 L272 66 L278 92 L296 108 L294 134 L308 152 L298 176 L302 202 L282 216 L276 242 L252 252 L236 274 L206 280 L180 292 L154 282 L128 270 L112 246 L92 228 L88 200 L74 180 L82 154 L70 132 L86 112 L86 86 L108 76 L118 50 L146 42 L166 26 Z'
+
+  const printSpecs = [
+    { label: '层高', value: '0.16', unit: 'mm', note: '原站上传配置' },
+    { label: '墙数', value: '2', unit: '层', note: '外壁走两圈' },
+    { label: '填充', value: '15', unit: '%', note: '内部稀疏网格' },
   ]
 
   return <>
@@ -100,7 +101,7 @@ function App() {
         <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
           <a href="#design" onClick={() => setMenuOpen(false)}>设计理念</a>
           <a href="#explore" onClick={() => setMenuOpen(false)}>3D 探索</a>
-          <a href="#editions" onClick={() => setMenuOpen(false)}>产品版本</a>
+          <a href="#print" onClick={() => setMenuOpen(false)}>打印剖面</a>
         </div>
         <a className="source-link" href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld <ArrowUpRight size={14} /></a>
         <button className="menu-button icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? '关闭导航' : '打开导航'} aria-expanded={menuOpen}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
@@ -140,50 +141,58 @@ function App() {
       <section className="explore-section" id="explore" ref={exploreRef}>
         <div className="section-shell">
           <div className="section-kicker" data-reveal><span>02 / 3D 探索</span><span>A NEW PERSPECTIVE.</span></div>
-          <div className="section-heading" data-reveal><div><h2>换个角度，<br /><span>认识这块石头。</span></h2><p>指尖转动，细节尽现。</p></div><span className="interactive-badge"><Box size={16} /> 交互探索空间</span></div>
-          <ViewerBoundary><Suspense fallback={<div className="viewer-loading"><span className="loading-orbit" /><p>正在准备交互空间</p></div>}>
-            {explorerReady ? <ModelExplorer image={editionImage} version={current.name} modelUrl={current.modelUrl} color={color.hex} colorName={color.name} /> : <div className="viewer-loading"><Box size={28} /><p>靠近一点，开启探索。</p></div>}
-          </Suspense></ViewerBoundary>
+          <div className="explore-intro" data-reveal>
+            <div className="explore-heading"><h2>换个角度，<br /><span>认识这块石头。</span></h2><p>选一个版本，然后亲手转动它。</p></div>
+            <div className="segmented" role="group" aria-label="选择产品版本">{(Object.keys(versions) as VersionId[]).map(id => <button key={id} aria-pressed={version === id} className={version === id ? 'selected' : ''} onClick={() => setVersion(id)}>{versions[id].name}</button>)}</div>
+          </div>
+          <div className="explore-version" aria-live="polite">
+            <span className="tiny-label">{current.english} · {color.name}</span>
+            <p>{current.description}</p>
+            <span className="explore-version-note">{current.note}</span>
+          </div>
+          <div className="explore-stage">
+            <ViewerBoundary><Suspense fallback={<div className="viewer-loading"><span className="loading-orbit" /><p>正在准备交互空间</p></div>}>
+              {explorerReady ? <ModelExplorer image={versionImage} version={current.name} modelUrl={current.modelUrl} color={color.hex} colorName={color.name} /> : <div className="viewer-loading"><Box size={28} /><p>靠近一点，开启探索。</p></div>}
+            </Suspense></ViewerBoundary>
+          </div>
           <div className="explore-foot">
             <Palette colorId={colorId} onSelect={setColorId} compact />
-            <p className="explore-note">原作真实模型，实时以{color.name}材质呈现。转动之间，看见每一处细节。<a href={SOURCE_URL} target="_blank" rel="noreferrer">获取原作文件 <ArrowUpRight size={13} /></a></p>
+            <p className="explore-note">原作真实模型，实时以{color.name}材质呈现。滚轮默认滚动页面，按住 Ctrl 再滚动可缩放模型。<a href={SOURCE_URL} target="_blank" rel="noreferrer">获取原作文件 <ArrowUpRight size={13} /></a></p>
           </div>
         </div>
       </section>
 
-      <section className="details-section section-shell" id="details">
-        <div className="section-kicker" data-reveal><span>03 / 细节探索</span><span>WORTH A CLOSER LOOK.</span></div>
-        <h2 data-reveal>细看，有点东西。</h2>
-        <div className="detail-grid" data-reveal>
-          <div className="detail-image">
-            <div className="media-fit">
-              <ProductImage src={detailImage} alt={`讲解石${color.name}配色局部渲染图，三处编号观察点`} />
-              {detailItems.map((item, index) => <button key={item.label} className={`hotspot ${activeDetail === index ? 'active' : ''}`} style={{ left: item.x, top: item.y }} onClick={() => setActiveDetail(index)} aria-label={`观察点 0${index + 1}：${item.label}`} aria-pressed={activeDetail === index}><span className="hotspot-number">0{index + 1}</span><span className="hotspot-text">{item.label}</span></button>)}
-              <button className="photo-zoom icon-button" onClick={() => setLightbox({ src: detailImage, alt: '讲解石原作纹理放大图' })} aria-label="放大细节照片"><Maximize2 size={14} /><span>放大</span></button>
-              <span className="detail-photo-label">点击 01–03，走近一点。</span>
+      <section className="print-section section-shell" id="print">
+        <div className="section-kicker" data-reveal><span>03 / 打印剖面</span><span>LAYER BY LAYER.</span></div>
+        <div className="print-heading" data-reveal>
+          <h2>它是一层层<br /><span>长出来的。</span></h2>
+          <p>没有雕刻，也没有拼接。一块石头，由一条 0.16 毫米的线，一圈一圈堆成。</p>
+        </div>
+        <div className="print-layout" data-reveal>
+          <div className="print-figure">
+            <svg viewBox="46 0 320 316" role="img" aria-label="讲解石打印剖面示意图：水平线表示 0.16 毫米层高，外缘实心带表示两层外墙，内部斜线表示 15% 填充">
+              <defs>
+                <clipPath id="stoneClip"><path d={rockPath} /></clipPath>
+                <pattern id="infill" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="13" stroke="#b9b6a9" strokeWidth="1.1" /></pattern>
+              </defs>
+              <path d={rockPath} fill="#e9e6dc" />
+              <g clipPath="url(#stoneClip)">
+                <path d={rockPath} transform="translate(189 157) scale(.9) translate(-189 -157)" fill="url(#infill)" opacity=".75" />
+                {Array.from({ length: 29 }, (_, index) => <line key={index} x1="40" x2="380" y1={16 + index * 10} y2={16 + index * 10} stroke="#cbc7ba" strokeWidth="1" />)}
+                <rect x="40" y="150" width="340" height="10" fill="#9aa694" opacity=".5" />
+              </g>
+              <path d={rockPath} fill="none" stroke="#7c8074" strokeWidth="2.2" strokeLinejoin="round" />
+              <path d={rockPath} transform="translate(189 157) scale(.9) translate(-189 -157)" fill="none" stroke="#b7b4a6" strokeWidth="1" strokeLinejoin="round" />
+            </svg>
+            <div className="print-legend">
+              <span><i className="legend-line" />层线 · 0.16 mm</span>
+              <span><i className="legend-wall" />外墙 · 2 圈</span>
+              <span><i className="legend-infill" />填充 · 15%</span>
             </div>
           </div>
-          <div className="detail-description" aria-live="polite">
-            <span className="tiny-label">0{activeDetail + 1} / 三处观察点</span>
-            <h3>{detailItems[activeDetail].title}</h3>
-            <p>{detailItems[activeDetail].text}</p>
-            <ul className="detail-list">
-              {detailItems.map((item, index) => <li key={item.label}><button className={activeDetail === index ? 'active' : ''} onClick={() => setActiveDetail(index)} aria-pressed={activeDetail === index}><span>0{index + 1}</span>{item.label}</button></li>)}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="editions-section" id="editions">
-        <div className="section-shell">
-          <div className="section-kicker" data-reveal><span>04 / 产品版本</span><span>YOUR STONE. YOUR WAY.</span></div>
-          <div className="editions-heading" data-reveal><h2>各有姿态。<br /><span>一样有个性。</span></h2><div className="segmented" role="group" aria-label="选择产品版本">{(Object.keys(versions) as VersionId[]).map(id => <button key={id} aria-pressed={version === id} className={version === id ? 'selected' : ''} onClick={() => setVersion(id)}>{versions[id].name}</button>)}</div></div>
-          <div className="edition-layout" data-reveal>
-            <div className="edition-visual"><div className="media-fit"><ProductImage key={`${version}-${color.id}`} src={editionImage} alt={`讲解石${current.name}${color.name}配色渲染图`} /><span className="edition-counter">{version === 'desktop' ? '01' : '02'}<span> / 02</span></span><button className="photo-zoom icon-button" onClick={() => setLightbox({ src: editionImage, alt: `讲解石${current.name} · ${color.name}` })} aria-label={`放大${current.name}照片`}><Maximize2 size={14} /><span>放大</span></button></div></div>
-            <div className="edition-copy" aria-live="polite"><span className="tiny-label">{current.english}</span><h3>{current.name}</h3><p>{current.description}</p>
-              <Palette colorId={colorId} onSelect={setColorId} />
-              <span className="edition-colour-note">配色为打印耗材预览，几何与原作模型完全一致；实际颜色以所选耗材为准。</span>
-              <div className="edition-rule" /><span className="edition-note">{current.note}</span><a className="text-link" href="#explore">在探索空间中查看 <ArrowUpRight size={16} /></a></div>
+          <div className="print-specs">
+            {printSpecs.map(spec => <div className="print-spec" key={spec.label}><span className="print-spec-label">{spec.label}</span><span className="print-spec-value">{spec.value}<em>{spec.unit}</em></span><span className="print-spec-note">{spec.note}</span></div>)}
+            <p className="print-note">数据取自原作的打印配置：PLA、0.16 mm 层高、2 层墙、15% 填充。作者标题里的 0.2 mm / 3 层墙是推荐值，实际上传文件用的是这一组。</p>
           </div>
         </div>
       </section>
@@ -211,7 +220,7 @@ function App() {
 
       <section className="info-section section-shell" data-reveal>
         <div><span className="section-label">06 / 作品信息</span><h2>轻松一点。<br />从打印开始。</h2><a className="text-link" href={SOURCE_URL} target="_blank" rel="noreferrer">查看完整打印配置 <ArrowUpRight size={16} /></a></div>
-        <dl className="spec-list"><div><dt>作品名称</dt><dd>讲解石钥匙扣</dd></div><div><dt>产品版本</dt><dd>桌面摆件 / 挂件</dd></div><div><dt>模型尺寸</dt><dd>约 28 × 36.9 × 20.6 mm<span>来自预览模型元数据，非实物测量。</span></dd></div><div><dt>作者建议</dt><dd>0.2 mm 层高 · 3 层墙<span>约 5g / 30 分钟；哑光灰或石材色，更显岩纹。</span></dd></div><div><dt>上传配置</dt><dd>PLA · 0.16 mm · 2 层墙 · 15% 填充<span>当前配置 API 预估 6g / 约 42 分钟，以所选机型及切片为准。</span></dd></div><div><dt>打印配色</dt><dd>{color.name} · {color.english}<span>渲染预览，共 5 种耗材色可选；几何不变，实际颜色以耗材为准。</span></dd></div><div><dt>设计与文件</dt><dd><a href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld 原作品 <ArrowUpRight size={14} /></a><span>尺寸、材料与切片参数请参阅原作者配置。</span></dd></div></dl>
+        <dl className="spec-list"><div><dt>作品名称</dt><dd>讲解石钥匙扣</dd></div><div><dt>产品版本</dt><dd>桌面摆件 / 挂件</dd></div><div><dt>模型尺寸</dt><dd>约 28 × 36.9 × 20.6 mm<span>来自预览模型元数据，非实物测量。</span></dd></div><div><dt>作者建议</dt><dd>0.2 mm 层高 · 3 层墙<span>约 5g / 30 分钟；哑光灰或石材色，更显岩纹。</span></dd></div><div><dt>上传配置</dt><dd>PLA · 0.16 mm · 2 层墙 · 15% 填充<span>当前配置 API 预估 6g / 约 42 分钟，以所选机型及切片为准。</span></dd></div><div><dt>打印配色</dt><dd>{color.name} · {color.english}<span>渲染预览，共 12 种耗材色可选；几何不变，实际颜色以耗材为准。</span></dd></div><div><dt>设计与文件</dt><dd><a href={SOURCE_URL} target="_blank" rel="noreferrer">MakerWorld 原作品 <ArrowUpRight size={14} /></a><span>尺寸、材料与切片参数请参阅原作者配置。</span></dd></div></dl>
       </section>
 
       <section className="closing-section">

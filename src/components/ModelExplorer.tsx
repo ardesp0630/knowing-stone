@@ -38,7 +38,7 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
           created.push(material)
         })
         materials.current = created
-        setModel(loaded); setStatus('拖动旋转 · 滚轮缩放 · 右键平移 · 手机双指缩放')
+        setModel(loaded); setStatus('拖动旋转 · Ctrl + 滚轮缩放 · 右键平移')
       } catch {
         if (!disposed) { setFailed(true); setStatus('三维视图暂不可用，已显示产品图片。') }
       }
@@ -58,7 +58,7 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
     renderer.toneMappingExposure = 1.15
     const canvas = renderer.domElement
     canvas.className = 'mx-canvas'; canvas.tabIndex = 0
-    canvas.setAttribute('aria-label', `${version}真实三维模型，拖动旋转，滚轮缩放，右键平移；方向键旋转，Home复位`)
+    canvas.setAttribute('aria-label', `${version}真实三维模型，拖动旋转，Ctrl 加滚轮缩放，右键平移；方向键旋转，Home 复位`)
     container.appendChild(canvas)
     const scene = new THREE.Scene(); scene.add(model.root)
     scene.add(new THREE.HemisphereLight('#ffffff', '#c3c6ce', 2.4))
@@ -68,8 +68,15 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
     const camera = new THREE.PerspectiveCamera(32, 1, 0.00001, 100)
     const controls = new OrbitControls(camera, canvas)
     controls.enableDamping = false
+    // The wheel belongs to the page. Only Ctrl/⌘ + wheel zooms the model,
+    // so scrolling past the explorer never gets trapped in the canvas.
+    canvas.style.touchAction = 'pan-y'
+    const wheelGate = (event: WheelEvent) => { if (!event.ctrlKey && !event.metaKey) event.stopImmediatePropagation() }
+    canvas.addEventListener('wheel', wheelGate, { capture: true, passive: true })
+    // Fit the bounding sphere to the vertical field of view, then keep a small margin so
+    // the silhouette never touches the canvas edge on tall screens or narrow stages.
     const size = model.bounds.getSize(new THREE.Vector3()).length()
-    const distance = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 0.95
+    const distance = size / 2 / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.86
     let frame = 0, stopped = false
     const invalidate = () => {
       if (frame || stopped || document.hidden) return
@@ -109,7 +116,7 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
     resize(); reset()
     return () => {
       stopped = true; cancelAnimationFrame(frame); observer.disconnect(); controls.dispose()
-      canvas.removeEventListener('keydown', keyboard); canvas.removeEventListener('webglcontextlost', lost)
+      canvas.removeEventListener('keydown', keyboard); canvas.removeEventListener('webglcontextlost', lost); canvas.removeEventListener('wheel', wheelGate, { capture: true })
       document.removeEventListener('visibilitychange', invalidate)
       scene.remove(model.root); renderer.dispose(); renderer.forceContextLoss(); canvas.remove()
       if (invalidateRef.current === invalidate) invalidateRef.current = null
@@ -118,7 +125,7 @@ export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5
   // Palette changes repaint the existing materials instead of rebuilding the scene.
   useEffect(() => {
     materials.current.forEach(material => material.color.set(color))
-    host.current?.querySelector('canvas')?.setAttribute('aria-label', `${version}真实三维模型，${colorName}配色，拖动旋转，滚轮缩放，右键平移；方向键旋转，Home复位`)
+    host.current?.querySelector('canvas')?.setAttribute('aria-label', `${version}真实三维模型，${colorName}配色，拖动旋转，Ctrl 加滚轮缩放，右键平移；方向键旋转，Home 复位`)
     invalidateRef.current?.()
   }, [color, colorName, model, version])
   return <section className="mx-explorer" aria-label={`${version}三维交互`}>

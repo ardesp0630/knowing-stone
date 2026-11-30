@@ -11,9 +11,16 @@ await mkdir(out, { recursive: true })
 
 const COLORS = [
   ['stone', '#E8E5DF'],
+  ['bone', '#D9D2C5'],
   ['ash', '#A9ABAE'],
   ['sand', '#D8C6A6'],
+  ['clay', '#B2684F'],
+  ['brick', '#A6473A'],
+  ['cocoa', '#6E5546'],
+  ['olive', '#6F7350'],
   ['moss', '#7B8570'],
+  ['slate', '#5C6B78'],
+  ['navy', '#3A4356'],
   ['graphite', '#35373B'],
 ]
 const W = 1400, H = 1100
