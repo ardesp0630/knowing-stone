@@ -4,12 +4,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { importModel, type ImportedModel } from '../lib/model'
 import './model-explorer.css'
 
-export interface ModelExplorerProps { image: string; version: string; modelUrl?: string }
-export default function ModelExplorer({ image, version, modelUrl }: ModelExplorerProps) {
+export interface ModelExplorerProps { image: string; version: string; modelUrl?: string; color?: string; colorName?: string }
+export default function ModelExplorer({ image, version, modelUrl, color = '#E8E5DF', colorName = '石灰白' }: ModelExplorerProps) {
   const host = useRef<HTMLDivElement>(null)
   const [model, setModel] = useState<ImportedModel | null>(null)
   const [status, setStatus] = useState('正在准备模型')
   const [failed, setFailed] = useState(false)
+  const materials = useRef<THREE.MeshStandardMaterial[]>([])
+  const invalidateRef = useRef<(() => void) | null>(null)
+  const colorRef = useRef(color)
+  colorRef.current = color
   useEffect(() => {
     if (!modelUrl) return
     const controller = new AbortController()
@@ -23,13 +27,17 @@ export default function ModelExplorer({ image, version, modelUrl }: ModelExplore
         if (disposed) return
         loaded = await importModel([new File([bytes], 'product.glb')])
         if (disposed) { loaded.dispose(); return }
-        // A neutral stone finish reveals the original geometry without the yellow preview tint.
+        // A matte print finish; the colour follows the palette selection live.
+        const created: THREE.MeshStandardMaterial[] = []
         loaded.root.traverse(object => {
           if (!(object instanceof THREE.Mesh)) return
           const previous = Array.isArray(object.material) ? object.material : [object.material]
           previous.forEach(material => material.dispose())
-          object.material = new THREE.MeshStandardMaterial({ color: '#c9cbd0', roughness: 0.48, metalness: 0.12, side: THREE.DoubleSide })
+          const material = new THREE.MeshStandardMaterial({ color: colorRef.current, roughness: 0.72, metalness: 0.07, side: THREE.DoubleSide })
+          object.material = material
+          created.push(material)
         })
+        materials.current = created
         setModel(loaded); setStatus('拖动旋转 · 滚轮缩放 · 右键平移 · 手机双指缩放')
       } catch {
         if (!disposed) { setFailed(true); setStatus('三维视图暂不可用，已显示产品图片。') }
@@ -67,6 +75,7 @@ export default function ModelExplorer({ image, version, modelUrl }: ModelExplore
       if (frame || stopped || document.hidden) return
       frame = requestAnimationFrame(() => { frame = 0; if (!stopped) renderer.render(scene, camera) })
     }
+    invalidateRef.current = invalidate
     const reset = () => {
       camera.position.set(distance * 0.34, distance * 0.18, distance * 0.96)
       camera.near = size / 1000; camera.far = size * 1000
@@ -103,8 +112,15 @@ export default function ModelExplorer({ image, version, modelUrl }: ModelExplore
       canvas.removeEventListener('keydown', keyboard); canvas.removeEventListener('webglcontextlost', lost)
       document.removeEventListener('visibilitychange', invalidate)
       scene.remove(model.root); renderer.dispose(); renderer.forceContextLoss(); canvas.remove()
+      if (invalidateRef.current === invalidate) invalidateRef.current = null
     }
   }, [model, version])
+  // Palette changes repaint the existing materials instead of rebuilding the scene.
+  useEffect(() => {
+    materials.current.forEach(material => material.color.set(color))
+    host.current?.querySelector('canvas')?.setAttribute('aria-label', `${version}真实三维模型，${colorName}配色，拖动旋转，滚轮缩放，右键平移；方向键旋转，Home复位`)
+    invalidateRef.current?.()
+  }, [color, colorName, model, version])
   return <section className="mx-explorer" aria-label={`${version}三维交互`}>
     <div className="mx-stage" ref={host} aria-busy={!model && !failed}>
       {failed && <img className="mx-reference" src={image} alt={`${version}产品展示`} />}
