@@ -1,36 +1,61 @@
-# 讲解石 · 纯白产品展示网站
+# 讲解石 · 有些石头，懂的都懂
 
-React + TypeScript + Vite + Three.js 独立项目。图片、两版真实 GLB 和 Draco 解码器均在本地。
+Apple 官网质感的静态产品站（React + TypeScript + Vite + Three.js），单页视觉叙事 + 真实 3D 模型交互。
 
-## 直接发送给别人
-
-`delivery/讲解石-完整交互官网.html` 为完整单文件，Chrome / Edge 直接打开即可，无需启动服务。模型、图片、解码器全部内嵌，离线可旋转、缩放、平移、切换版本。
+- 线上预览（临时隧道）：https://tours-instruction-belt-differ.trycloudflare.com
+- 原作品：https://makerworld.com.cn/zh/models/3154058-jiang-jie-shi-yao-chi-kou-zhuo-mian-bai-jian-gua-j#profileId-3717645
 
 ## 本地运行
 
-```powershell
+```bash
 npm install
-npm run build
-npm run preview -- --port 5188 --strictPort
+npm run dev      # 开发
+npm run build    # 生产构建（输出 dist/，资源全部为相对路径）
+npm run preview  # 预览构建产物
 ```
 
-访问 http://localhost:5188/ 。开发运行 `npm run dev`。重新打包 HTML：`node scripts/package-html.mjs`。
+`base: './'` 已开启，`dist/` 可直接放到任意静态托管的子路径（GitHub Pages 项目页也行）。
 
-## 最新视觉与交互
+## 部署到 GitHub Pages（永久免费托管）
 
-- 全站纯白产品背景，展示图由原作真实 GLB 渲染，采用浅银灰哑光展示材质，不改变几何。
-- 3D 区域只显示模型主体，没有边框面板、LIVE 3D、版本角标、图片切换、复位按钮和拆解控制。
-- 鼠标拖动旋转、滚轮缩放、右键平移；手机单指旋转、双指缩放平移；操作提示位于模型画面外。
-- 桌面版/挂件版切换位于产品版本区，同步更新图文和真实模型。
-- 原模型是单体，已经移除拆解、进度条、自动播放、对象选择和导入界面。
-- WebGL 不可用或模型读取失败时显示同样白底的产品渲染图。
+1. 在 GitHub 新建仓库，例如 `jiangjieshi`（Public）。
+2. 把本目录推上去（分支 `main`）：
 
-## 验证
+   ```bash
+   git remote add origin https://github.com/<你的账号>/jiangjieshi.git
+   git push -u origin main
+   ```
 
-`node tests/portable.mjs` 验证单文件通过 file 地址离线打开、嵌入图片、真实 GLB/Draco、模型旋转、双版本切换、无外网请求、画面内无按钮/文字及纯白背景。截图和报告在 `tests/artifacts`。旧版 browser/interactions 测试针对已删除的工程控件，保留作历史参考，不再作为当前验收入口。
+   本目录已 `git init` 并完成首次提交，`.github/workflows/deploy-pages.yml` 已就绪。
+3. 仓库 **Settings → Pages → Build and deployment → Source 选 “GitHub Actions”**。
+4. 推送后自动构建部署，地址：`https://<你的账号>.github.io/jiangjieshi/`。
 
-## 素材
+之后每次 `git push` 都会自动更新。
 
-来源：https://makerworld.com.cn/zh/models/3154058-jiang-jie-shi-yao-chi-kou-zhuo-mian-bai-jian-gua-j#profileId-3717645
+## 目录
 
-原始证据详见 `research/SOURCE-REPORT.md`。原作的公开真实预览 GLB 与原始可打印 STL/3MF 不同，后者未取得。尺寸和打印参数来自原作资料。浅灰颜色为展示材质，非实物颜色承诺。原作采用 MakerWorld Exclusive License；公开发布、素材再分发与商业使用须核实原作者许可。
+```
+src/App.tsx                 页面八个区块
+src/components/ModelExplorer.tsx  3D 查看器（懒加载）
+src/lib/model.ts            模型加载：GLB / GLTF / STL / OBJ / 3MF(含 Draco)
+src/lib/content.ts          文案、图片与模型路径（相对路径）
+public/images/              原作品图片与模型渲染图
+public/models/              原作品两版 GLB（desktop / pendant）
+research/                   原始素材取证与校验记录
+tests/                      Playwright 验收脚本与子路径托管模拟
+scripts/                    构建与打包脚本
+```
+
+## 验收脚本
+
+```bash
+node tests/portable.mjs     # 单 HTML 交互
+node tests/subpath.mjs      # 子路径托管（先启动 tests/static-subpath-server.mjs）
+node tests/public-link.mjs  # 公网链接
+```
+
+## 已知限制（不虚构）
+
+- 模型为原作 MakerWorld 公共预览 GLB，原始 STL / 3MF 可打印文件未公开提供；尺寸取 GLB 包围盒约 27.98 × 36.89 × 20.56 mm，非实物测量。
+- 两个版本各为单一封闭实体，不提供“按零件拆分”的虚假拆解；如提供可装配分件模型，导入后自动识别独立零件。
+- 原作使用 MakerWorld Exclusive License，公开发布/商用需原作者授权。
