@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const dir=path.resolve('jiangjieshi-studio/research');
+const spill='C:/Users/ardesp/AppData/Local/Temp/dsh-spill-xBp6kt/session-347b3a1201e5/6217026abf9e-web_fetch.txt';
+const original=await fs.readFile(spill,'utf8');const raw=original.slice(original.indexOf('{'));const d=JSON.parse(raw);
+await fs.writeFile(path.join(dir,'design-api-web-fetch.json'),JSON.stringify(d,null,2));
+await fs.writeFile(path.join(dir,'design-api-web-fetch-evidence.txt'),original);
+const urls=new Map();
+function walk(v,p='$'){if(typeof v==='string'){for(const m of v.matchAll(/https?:\/\/[^\s<>"']+/g)){const u=m[0];if(/\.(jpg|jpeg|png|webp|gif|svg)(\?|$)/i.test(u)){if(!urls.has(u))urls.set(u,[]);urls.get(u).push(p);}}}else if(Array.isArray(v)){v.forEach((a,i)=>walk(a,`${p}[${i}]`))}else if(v&&typeof v==='object'){for(const [k,a]of Object.entries(v))walk(a,`${p}.${k}`)}}walk(d);
+const images=[...urls].map(([url,fields],i)=>({url,fields,file:`image-${String(i+1).padStart(2,'0')}-${new URL(url).pathname.split('/').at(-1)}`}));
+await fs.writeFile(path.join(dir,'image-manifest.json'),JSON.stringify(images,null,2));
+const overview={title:d.title,author:d.designCreator.name,summary:d.summary,createTime:d.createTime,updateTime:d.updateTime,license:d.license,rawModels:d.designExtension.model_files,instances:d.instances.map(x=>({id:x.id,profileId:x.profileId,title:x.title,summary:x.summary,createTime:x.createTime,updateTime:x.updateTime,weight:x.weight,prediction:x.prediction,cover:x.cover,pictures:x.pictures,f3mf:x.extention.modelInfo.f3mf,extensionModelFileList:x.extention.extensionModelFileList})),images:images.length};
+await fs.writeFile(path.join(dir,'overview.json'),JSON.stringify(overview,null,2));
+console.log(JSON.stringify(overview,null,2));

@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';
+const manifest=JSON.parse(await fs.readFile('jiangjieshi-studio/research/image-manifest.json','utf8'));
+const results=await Promise.all(manifest.map(async x=>{try{const r=await fetch(x.url);const bytes=Buffer.from(await r.arrayBuffer());const localPath=`jiangjieshi-studio/public/images/${x.file}`;if(r.ok)await fs.writeFile(localPath,bytes);return {...x,status:r.status,contentType:r.headers.get('content-type'),bytes:bytes.length,localPath:r.ok?localPath:null}}catch(e){return {...x,error:String(e)}}}));
+await fs.writeFile('jiangjieshi-studio/research/image-download-results.json',JSON.stringify(results,null,2));console.log(results.map(x=>({file:x.file,status:x.status,bytes:x.bytes})));

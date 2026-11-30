@@ -1,0 +1,656 @@
+[
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/6db54818ca66c0b2.jpg",
+    "fields": [
+      "$.coverUrl"
+    ],
+    "file": "image-01-6db54818ca66c0b2.jpg",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 1888375,
+    "localPath": "jiangjieshi-studio/public/images/image-01-6db54818ca66c0b2.jpg",
+    "sha256": "0080e8d1b81a272157513007559ac8d90ebe82214543c9194a5a4525fcb9895d",
+    "detectedFormat": "png",
+    "correctFormatPath": "jiangjieshi-studio/public/images/image-01-6db54818ca66c0b2.png"
+  },
+  {
+    "url": "https://public-cdn.bblmw.cn/avatar/00a45990-a8e6-11ef-bf67-a5c8ff3627a7.jpg",
+    "fields": [
+      "$.designCreator.avatar",
+      "$.instances[0].instanceCreator.avatar",
+      "$.instances[1].instanceCreator.avatar"
+    ],
+    "file": "image-02-00a45990-a8e6-11ef-bf67-a5c8ff3627a7.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 3312,
+    "localPath": "jiangjieshi-studio/public/images/image-02-00a45990-a8e6-11ef-bf67-a5c8ff3627a7.jpg",
+    "sha256": "459de8c91078c535414e19305dcf832aa972b5e9179a226ec6e95def03328305",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://public-cdn.bambulab.com/category/art.svg",
+    "fields": [
+      "$.categories[1].picUrl"
+    ],
+    "file": "image-03-art.svg",
+    "status": 200,
+    "contentType": "image/svg+xml",
+    "bytes": 3930,
+    "localPath": "jiangjieshi-studio/public/images/image-03-art.svg",
+    "sha256": "cb56b7085a3996c36f576813963c3ef1327da6164d6604ffc36b8f29dcab1969",
+    "detectedFormat": "image/svg+xml"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098069/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-04-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-04-plate_1.png",
+    "sha256": "9a164c16ac1d893e8cf81c365459eadd2c457edf3bc6a5da560c690ad42b5480",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098208/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[0].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[0].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[0].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-05-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-05-plate_1.png",
+    "sha256": "2b72da6bd915fe2a3a677f7bb3301f01f3929cc0bd06afdf802da2c12c6f798f",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098213/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[1].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[1].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[1].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-06-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-06-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098209/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[2].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[2].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[2].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-07-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-07-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098210/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[3].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[3].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[3].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-08-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-08-plate_1.png",
+    "sha256": "2b72da6bd915fe2a3a677f7bb3301f01f3929cc0bd06afdf802da2c12c6f798f",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098207/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[4].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[4].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[4].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-09-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-09-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098215/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[5].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[5].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[5].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-10-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-10-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098218/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[6].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[6].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[6].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-11-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-11-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098220/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[7].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[7].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[7].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-12-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-12-plate_1.png",
+    "sha256": "2b72da6bd915fe2a3a677f7bb3301f01f3929cc0bd06afdf802da2c12c6f798f",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098219/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[8].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[8].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[8].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-13-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-13-plate_1.png",
+    "sha256": "2b72da6bd915fe2a3a677f7bb3301f01f3929cc0bd06afdf802da2c12c6f798f",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098212/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[9].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[9].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[9].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-14-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-14-plate_1.png",
+    "sha256": "2b72da6bd915fe2a3a677f7bb3301f01f3929cc0bd06afdf802da2c12c6f798f",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098217/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[10].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[10].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[10].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-15-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-15-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098211/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[11].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[11].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[11].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-16-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-16-plate_1.png",
+    "sha256": "471738aec12a509d491456ca2a612685b07114fdfad853ac255b956a99c5c4a0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098214/instance/plate_1.png",
+    "fields": [
+      "$.instances[0].extention.otherCompatibilityModelInfo[12].modelInfo.plates[0].thumbnail.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[12].modelInfo.plates[0].top_picture.url",
+      "$.instances[0].extention.otherCompatibilityModelInfo[12].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-17-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73600,
+    "localPath": "jiangjieshi-studio/public/images/image-17-plate_1.png",
+    "sha256": "2b72da6bd915fe2a3a677f7bb3301f01f3929cc0bd06afdf802da2c12c6f798f",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099561/instance/8f25e7852d26439b.jpg",
+    "fields": [
+      "$.instances[0].cover",
+      "$.instances[0].pictures[2].url"
+    ],
+    "file": "image-18-8f25e7852d26439b.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 336561,
+    "localPath": "jiangjieshi-studio/public/images/image-18-8f25e7852d26439b.jpg",
+    "sha256": "13553b2e13574994b03a95faa5af860f6ebc6677a9fc9ee11bfb7d30c4ac8c6a",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099561/instance/3791e54aaa877d5d.png",
+    "fields": [
+      "$.instances[0].pictures[0].url"
+    ],
+    "file": "image-19-3791e54aaa877d5d.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 225604,
+    "localPath": "jiangjieshi-studio/public/images/image-19-3791e54aaa877d5d.png",
+    "sha256": "79d051d57eb63d31495254809f7c6eb1bfe3b75b75250419ebc0ba8cbae1f2c5",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099561/instance/5efb62398c3a5cd3.jpg",
+    "fields": [
+      "$.instances[0].pictures[1].url"
+    ],
+    "file": "image-20-5efb62398c3a5cd3.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 433558,
+    "localPath": "jiangjieshi-studio/public/images/image-20-5efb62398c3a5cd3.jpg",
+    "sha256": "7073c85608ef1848ea1cfce4d3107c37a9b486baf14df74a059b271326f26f0b",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099143/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-21-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-21-plate_1.png",
+    "sha256": "161d1b4edb82762c66c157f1de9b96608537a9e5990407123c206566f012d2b5",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099412/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[0].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[0].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[0].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-22-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-22-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099407/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[1].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[1].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[1].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-23-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-23-plate_1.png",
+    "sha256": "1858d0fe9b51626a50ec4a285cd837764000e9cbec57365db399681a67f983bb",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099411/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[2].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[2].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[2].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-24-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-24-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099405/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[3].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[3].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[3].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-25-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-25-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099409/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[4].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[4].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[4].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-26-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-26-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099410/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[5].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[5].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[5].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-27-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-27-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099415/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[6].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[6].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[6].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-28-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-28-plate_1.png",
+    "sha256": "1858d0fe9b51626a50ec4a285cd837764000e9cbec57365db399681a67f983bb",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099406/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[7].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[7].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[7].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-29-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-29-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099408/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[8].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[8].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[8].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-30-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-30-plate_1.png",
+    "sha256": "1858d0fe9b51626a50ec4a285cd837764000e9cbec57365db399681a67f983bb",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099416/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[9].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[9].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[9].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-31-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-31-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099404/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[10].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[10].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[10].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-32-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-32-plate_1.png",
+    "sha256": "2512de8701328604ad176c8a261c321e97f985cbfcd1bdc08fab542bd18b3b55",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099417/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[11].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[11].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[11].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-33-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-33-plate_1.png",
+    "sha256": "1858d0fe9b51626a50ec4a285cd837764000e9cbec57365db399681a67f983bb",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099418/instance/plate_1.png",
+    "fields": [
+      "$.instances[1].extention.otherCompatibilityModelInfo[12].modelInfo.plates[0].thumbnail.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[12].modelInfo.plates[0].top_picture.url",
+      "$.instances[1].extention.otherCompatibilityModelInfo[12].modelInfo.plates[0].pick_picture.url"
+    ],
+    "file": "image-34-plate_1.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 73565,
+    "localPath": "jiangjieshi-studio/public/images/image-34-plate_1.png",
+    "sha256": "1858d0fe9b51626a50ec4a285cd837764000e9cbec57365db399681a67f983bb",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099143/instance/62093d199b897514.png",
+    "fields": [
+      "$.instances[1].cover",
+      "$.instances[1].pictures[0].url"
+    ],
+    "file": "image-35-62093d199b897514.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 248644,
+    "localPath": "jiangjieshi-studio/public/images/image-35-62093d199b897514.png",
+    "sha256": "87641c82c399c01d7f01e7d986288db8457cbef09db147236225e9aac7a5d3fb",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099143/instance/49d037d356d39275.jpg",
+    "fields": [
+      "$.instances[1].pictures[1].url"
+    ],
+    "file": "image-36-49d037d356d39275.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 309818,
+    "localPath": "jiangjieshi-studio/public/images/image-36-49d037d356d39275.jpg",
+    "sha256": "85766b94b6b101429a32ccd7865f6d78bf7e91bfcc12bc96d63b9655454afc02",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/318e606c7582d6af.jpg",
+    "fields": [
+      "$.designExtension.real_pictures[0].url",
+      "$.designExtension.design_pictures[0].url"
+    ],
+    "file": "image-37-318e606c7582d6af.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 433867,
+    "localPath": "jiangjieshi-studio/public/images/image-37-318e606c7582d6af.jpg",
+    "sha256": "77d82833209ba9eeb79302a848b78bc4c12ad26e26e2cde6fbf220b44acf74d8",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/9490fc201ea7e28c.jpg",
+    "fields": [
+      "$.designExtension.real_pictures[1].url",
+      "$.designExtension.design_pictures[1].url"
+    ],
+    "file": "image-38-9490fc201ea7e28c.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 433558,
+    "localPath": "jiangjieshi-studio/public/images/image-38-9490fc201ea7e28c.jpg",
+    "sha256": "7073c85608ef1848ea1cfce4d3107c37a9b486baf14df74a059b271326f26f0b",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/385a70ef7096fa43.jpg",
+    "fields": [
+      "$.designExtension.real_pictures[2].url",
+      "$.designExtension.design_pictures[2].url"
+    ],
+    "file": "image-39-385a70ef7096fa43.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 336561,
+    "localPath": "jiangjieshi-studio/public/images/image-39-385a70ef7096fa43.jpg",
+    "sha256": "13553b2e13574994b03a95faa5af860f6ebc6677a9fc9ee11bfb7d30c4ac8c6a",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/4c31c9d9eb1d8fe8.jpg",
+    "fields": [
+      "$.designExtension.real_pictures[3].url",
+      "$.designExtension.design_pictures[3].url"
+    ],
+    "file": "image-40-4c31c9d9eb1d8fe8.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 309818,
+    "localPath": "jiangjieshi-studio/public/images/image-40-4c31c9d9eb1d8fe8.jpg",
+    "sha256": "85766b94b6b101429a32ccd7865f6d78bf7e91bfcc12bc96d63b9655454afc02",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/f2dbb08a0a48ecfe.jpg",
+    "fields": [
+      "$.designExtension.real_pictures[4].url",
+      "$.designExtension.design_pictures[4].url"
+    ],
+    "file": "image-41-f2dbb08a0a48ecfe.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 380088,
+    "localPath": "jiangjieshi-studio/public/images/image-41-f2dbb08a0a48ecfe.jpg",
+    "sha256": "fb9204c568bbbee69aed3fac54e2b3ce9306c7e1630b68ca208c012e09c57168",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/fcdee2d9bb1721a5.jpg",
+    "fields": [
+      "$.designExtension.real_pictures[5].url",
+      "$.designExtension.design_pictures[5].url"
+    ],
+    "file": "image-42-fcdee2d9bb1721a5.jpg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 398018,
+    "localPath": "jiangjieshi-studio/public/images/image-42-fcdee2d9bb1721a5.jpg",
+    "sha256": "41d3fea79495fafbb480f8359e771a331df0d24859a2ae10fdf8751bac19e4d8",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/bd7434bc11936a13.png",
+    "fields": [
+      "$.designExtension.real_pictures[6].url",
+      "$.designExtension.design_pictures[6].url"
+    ],
+    "file": "image-43-bd7434bc11936a13.png",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 1779406,
+    "localPath": "jiangjieshi-studio/public/images/image-43-bd7434bc11936a13.png",
+    "sha256": "7176c4b3ca693a8509f7645557f7f6f07ffa71c09851f7ebdbb15a1d6a131de0",
+    "detectedFormat": "png"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/msfile/9834c2d250c1b1b5.jpeg?at=1795974322&exp=1795977922&key=1a763733e1b466628d128f99dd750f1e&uid=0&version=v1",
+    "fields": [
+      "$.designExtension.model_files[0].thumbnailUrl"
+    ],
+    "file": "image-44-9834c2d250c1b1b5.jpeg",
+    "status": 200,
+    "contentType": "image/jpeg",
+    "bytes": 25724,
+    "localPath": "jiangjieshi-studio/public/images/image-44-9834c2d250c1b1b5.jpeg",
+    "sha256": "09972a43d63475e36b8f896761d180c9e801dd49668a5364151918b2a5ef094f",
+    "detectedFormat": "jpg"
+  },
+  {
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/design/d25ead639bde92d9.jpg",
+    "fields": [
+      "$.coverPortrait"
+    ],
+    "file": "image-45-d25ead639bde92d9.jpg",
+    "status": 200,
+    "contentType": "image/png",
+    "bytes": 1768683,
+    "localPath": "jiangjieshi-studio/public/images/image-45-d25ead639bde92d9.jpg",
+    "sha256": "a6085d743c606c8cee8242a7b4033961693c76af6083353dbef64fce4ac3305e",
+    "detectedFormat": "png",
+    "correctFormatPath": "jiangjieshi-studio/public/images/image-45-d25ead639bde92d9.png"
+  }
+]

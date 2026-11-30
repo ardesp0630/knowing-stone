@@ -1,0 +1,191 @@
+{
+  "accessors": [
+    {
+      "componentType": 5126,
+      "type": "VEC3",
+      "count": 884544,
+      "min": [
+        -0.0139883077,
+        2.33203928e-19,
+        -0.0102803148
+      ],
+      "max": [
+        0.0139886551,
+        0.0368932672,
+        0.0102803763
+      ]
+    },
+    {
+      "componentType": 5125,
+      "type": "SCALAR",
+      "count": 884544
+    },
+    {
+      "componentType": 5126,
+      "type": "VEC3",
+      "count": 884544
+    }
+  ],
+  "asset": {
+    "generator": "MeshLib",
+    "version": "2.0",
+    "extras": {
+      "source_unit": "millimeter",
+      "printable_area": [
+        "0x0",
+        "180x0",
+        "180x180",
+        "0x180"
+      ],
+      "dimensions_mm": {
+        "x": 27.97731018066406,
+        "y": 36.892974853515625,
+        "z": 20.560623168945316
+      },
+      "dimensions_m": {
+        "x": 0.02797731018066406,
+        "y": 0.03689297485351563,
+        "z": 0.020560623168945316
+      },
+      "bbox_min_m": [
+        -0.013988655090332022,
+        0,
+        -0.010280311584472665
+      ],
+      "bbox_max_m": [
+        0.013988655090332036,
+        0.03689297485351563,
+        0.010280311584472651
+      ],
+      "up_axis": "y",
+      "pivot_mode": "base-center",
+      "pivot_offset_m": [
+        -0.09,
+        0,
+        0.09
+      ],
+      "applied_rotation_euler_deg": [
+        -90.00000000000003,
+        0,
+        0
+      ],
+      "applied_rotation_quat": [
+        -0.7071067811865476,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "generator": "3mf-to-glb"
+    }
+  },
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 1211401
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 1211404
+    }
+  ],
+  "meshes": [
+    {
+      "primitives": [
+        {
+          "indices": 1,
+          "material": 0,
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 2
+          },
+          "extensions": {
+            "KHR_draco_mesh_compression": {
+              "bufferView": 0,
+              "attributes": {
+                "POSITION": 0,
+                "NORMAL": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "pbrMetallicRoughness": {
+        "baseColorFactor": [
+          0.921568632,
+          0.698039234,
+          0.101960786,
+          1
+        ]
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "children": [
+        1
+      ],
+      "name": "Group_0",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "mesh": 0,
+      "name": "讲解石钥匙扣.stl_fil1",
+      "matrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "samplers": [
+    {}
+  ],
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "extensionsUsed": [
+    "KHR_draco_mesh_compression"
+  ],
+  "extensionsRequired": [
+    "KHR_draco_mesh_compression"
+  ]
+}

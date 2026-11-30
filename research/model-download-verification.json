@@ -1,0 +1,24 @@
+[
+  {
+    "instanceId": 3717645,
+    "kind": "low_compression_glb",
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208098069/instance/low_compression_glb/433fc4d8-4a5b-46ef-b3cc-ed86c62cf8ab.zip?at=1795974322&exp=1795977922&key=fe0fa5026cfb9c765ed75dca3de47ea5&uid=2944145305&version=v1",
+    "status": 200,
+    "contentType": "application/zip",
+    "bytes": 1209838,
+    "magic": "504b0304",
+    "file": "research/public-preview-3717645.zip",
+    "sha256": "63e4da632e56b125f99fb148b45b42fb3da80d039f5e44cae47de9d472c2d6e1"
+  },
+  {
+    "instanceId": 3717665,
+    "kind": "low_compression_glb",
+    "url": "https://makerworld.bblmw.cn/makerworld/model/CN45ad987f7f224/208099143/instance/low_compression_glb/4af95409-42a8-48c3-bb14-ed55defa7867.zip?at=1795974322&exp=1795977922&key=5362da164dcb9cf46a06935dd7f19272&uid=2944145305&version=v1",
+    "status": 200,
+    "contentType": "application/zip",
+    "bytes": 1206160,
+    "magic": "504b0304",
+    "file": "research/public-preview-3717665.zip",
+    "sha256": "39acef5bfcecc28572fde01d00c8df2c62ee3f53b52660dba076291b7567c464"
+  }
+]

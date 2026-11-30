@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from 'react'
+import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { importModel, type ImportedModel } from '../lib/model'
+import './model-explorer.css'
+
+export interface ModelExplorerProps { image: string; version: string; modelUrl?: string }
+export default function ModelExplorer({ image, version, modelUrl }: ModelExplorerProps) {
+  const host = useRef<HTMLDivElement>(null)
+  const [model, setModel] = useState<ImportedModel | null>(null)
+  const [status, setStatus] = useState('正在准备模型')
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (!modelUrl) return
+    const controller = new AbortController()
+    let disposed = false, loaded: ImportedModel | null = null
+    setModel(null); setFailed(false); setStatus('正在加载模型')
+    void (async () => {
+      try {
+        const response = await fetch(modelUrl, { signal: controller.signal })
+        if (!response.ok) throw new Error('模型加载失败')
+        const bytes = await response.arrayBuffer()
+        if (disposed) return
+        loaded = await importModel([new File([bytes], 'product.glb')])
+        if (disposed) { loaded.dispose(); return }
+        // A neutral stone finish reveals the original geometry without the yellow preview tint.
+        loaded.root.traverse(object => {
+          if (!(object instanceof THREE.Mesh)) return
+          const previous = Array.isArray(object.material) ? object.material : [object.material]
+          previous.forEach(material => material.dispose())
+          object.material = new THREE.MeshStandardMaterial({ color: '#c9cbd0', roughness: 0.48, metalness: 0.12, side: THREE.DoubleSide })
+        })
+        setModel(loaded); setStatus('拖动旋转 · 滚轮缩放 · 右键平移 · 手机双指缩放')
+      } catch {
+        if (!disposed) { setFailed(true); setStatus('三维视图暂不可用，已显示产品图片。') }
+      }
+    })()
+    return () => { disposed = true; controller.abort(); loaded?.dispose() }
+  }, [modelUrl])
+  useEffect(() => {
+    if (!model || !host.current) return
+    const container = host.current
+    let renderer: THREE.WebGLRenderer
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'low-power' }) }
+    catch { setFailed(true); setStatus('此设备暂不支持三维视图，已显示产品图片。'); return }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
+    renderer.setClearColor('#ffffff', 1)
+    renderer.outputColorSpace = THREE.SRGBColorSpace
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.15
+    const canvas = renderer.domElement
+    canvas.className = 'mx-canvas'; canvas.tabIndex = 0
+    canvas.setAttribute('aria-label', `${version}真实三维模型，拖动旋转，滚轮缩放，右键平移；方向键旋转，Home复位`)
+    container.appendChild(canvas)
+    const scene = new THREE.Scene(); scene.add(model.root)
+    scene.add(new THREE.HemisphereLight('#ffffff', '#c3c6ce', 2.4))
+    const key = new THREE.DirectionalLight('#fff7ee', 3.1); key.position.set(-3, 5, 5); scene.add(key)
+    const fill = new THREE.DirectionalLight('#e9f0ff', 1.5); fill.position.set(4, 1, 2); scene.add(fill)
+    const rim = new THREE.DirectionalLight('#ffffff', 2.3); rim.position.set(1, 4, -3); scene.add(rim)
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.00001, 100)
+    const controls = new OrbitControls(camera, canvas)
+    controls.enableDamping = false
+    const size = model.bounds.getSize(new THREE.Vector3()).length()
+    const distance = size / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) * 0.95
+    let frame = 0, stopped = false
+    const invalidate = () => {
+      if (frame || stopped || document.hidden) return
+      frame = requestAnimationFrame(() => { frame = 0; if (!stopped) renderer.render(scene, camera) })
+    }
+    const reset = () => {
+      camera.position.set(distance * 0.34, distance * 0.18, distance * 0.96)
+      camera.near = size / 1000; camera.far = size * 1000
+      controls.target.set(0, 0, 0); controls.minDistance = size * 0.2; controls.maxDistance = size * 12
+      camera.updateProjectionMatrix(); controls.update(); invalidate()
+    }
+    const resize = () => {
+      const { width, height } = container.getBoundingClientRect()
+      if (!width || !height) return
+      renderer.setSize(width, height, false); camera.aspect = width / height
+      camera.updateProjectionMatrix(); invalidate()
+    }
+    const observer = new ResizeObserver(resize); observer.observe(container)
+    const keyboard = (event: KeyboardEvent) => {
+      if (event.key === 'Home') { event.preventDefault(); reset() }
+      if (['+', '=', '-'].includes(event.key)) {
+        event.preventDefault(); camera.position.sub(controls.target).multiplyScalar(event.key === '-' ? 1.15 : 0.87).add(controls.target); controls.update()
+      }
+      if (event.key.startsWith('Arrow')) {
+        event.preventDefault()
+        const polar = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+        polar.theta += event.key === 'ArrowLeft' ? -0.12 : event.key === 'ArrowRight' ? 0.12 : 0
+        polar.phi += event.key === 'ArrowUp' ? -0.12 : event.key === 'ArrowDown' ? 0.12 : 0
+        polar.makeSafe(); camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(polar)); controls.update()
+      }
+      invalidate()
+    }
+    const lost = (event: Event) => { event.preventDefault(); setFailed(true); setStatus('三维视图已中断，已显示产品图片。') }
+    canvas.addEventListener('keydown', keyboard); canvas.addEventListener('webglcontextlost', lost)
+    document.addEventListener('visibilitychange', invalidate); controls.addEventListener('change', invalidate)
+    resize(); reset()
+    return () => {
+      stopped = true; cancelAnimationFrame(frame); observer.disconnect(); controls.dispose()
+      canvas.removeEventListener('keydown', keyboard); canvas.removeEventListener('webglcontextlost', lost)
+      document.removeEventListener('visibilitychange', invalidate)
+      scene.remove(model.root); renderer.dispose(); renderer.forceContextLoss(); canvas.remove()
+    }
+  }, [model, version])
+  return <section className="mx-explorer" aria-label={`${version}三维交互`}>
+    <div className="mx-stage" ref={host} aria-busy={!model && !failed}>
+      {failed && <img className="mx-reference" src={image} alt={`${version}产品展示`} />}
+    </div>
+    <p className="mx-caption" role="status">{status}</p>
+  </section>
+}
