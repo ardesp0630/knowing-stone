@@ -1,0 +1,17 @@
+import { createRequire } from 'node:module'
+const require = createRequire('D:/DSH Desktop work/cs/jiangjieshi-studio/package.json')
+const { chromium } = require('playwright')
+const base = process.argv[2] ?? 'https://ardesp0630.github.io/knowing-stone/'
+const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
+await desktop.goto(base, { waitUntil: 'load' })
+await desktop.waitForTimeout(2500)
+await desktop.screenshot({ path: 'tests/artifacts/live-hero-v2.png' })
+const mobile = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
+await mobile.goto(base, { waitUntil: 'load' })
+await mobile.waitForTimeout(2000)
+await mobile.screenshot({ path: 'tests/artifacts/live-hero-mobile-v2.png' })
+const h1 = await mobile.locator('h1').innerText()
+const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth)
+console.log(JSON.stringify({ h1, overflow }))
+await browser.close()
